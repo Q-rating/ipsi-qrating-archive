@@ -67,6 +67,7 @@ extra:
 
 - 사이트 도구: MkDocs + Material for MkDocs, 배포: GitHub Actions → GitHub Pages (`.github/workflows/deploy.yml`)
 - 목록 자동 생성·빈 메뉴 숨김: `hooks/archive.py`
+- 디자인(시안 B, 색·카드·첫 화면): `docs/assets/theme.css`, 첫 화면 문구: `docs/index.md`
 - 상담 띠·떠 있는 상담 버튼·본문 아래 상담 안내: `overrides/main.html`, 푸터: `overrides/partials/copyright.html`
 - 한글 검색: `mkdocs.yml`의 `search: lang: [ko, en]`
 - Material for MkDocs는 2027년 5월 5일 지원 종료 예정이며, 같은 팀의 후속 도구(Zensical)가 기존 `mkdocs.yml`과 호환됩니다. 2027년 상반기에 전환을 검토합니다.

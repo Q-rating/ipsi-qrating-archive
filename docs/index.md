@@ -5,25 +5,42 @@ hide:
   - toc
 ---
 
-# 입시Q레이팅 입시자료실
+<div class="qr-hero" markdown>
+<p class="qr-hero__eyebrow">입시Q레이팅 입시자료실</p>
+<h1 class="qr-hero__title">우리 아이 입시,<br>지금 무엇을 해야 할까요?</h1>
+<p class="qr-hero__lead">학년별 로드맵부터 전형 가이드, 입시 일정까지. 매주 정리해서 무료로 공개합니다.</p>
+[1:1 상담 신청](%%CONSULT_URL%%){ .md-button .md-button--primary } [태그로 자료 찾기](tags.md){ .md-button .qr-hero__ghost }
+</div>
 
-학년별 로드맵, 전형 가이드, 입시 일정과 자료, 원장 칼럼을 한곳에 모았습니다. 모든 자료는 무료로 공개합니다.
+<div class="qr-grades" markdown>
+<span class="qr-grades__label">학년별로 바로 보기</span>
+[예비고1·고1](roadmap/grade-1/index.md){ .qr-pill } [고2](roadmap/grade-2/index.md){ .qr-pill } [고3](roadmap/grade-3/index.md){ .qr-pill }
+</div>
 
-<div class="grid cards" markdown>
+<div class="grid cards qr-cards" markdown>
 
-- **학년별 로드맵**  
-  지금 무엇을 해야 하는지, 학년별로 정리했습니다.
-- **전형 가이드**  
-  학종·교과·논술·정시, 우리 아이에게 맞는 전형을 찾아보세요.
-- **일정·자료**  
-  연간 입시 일정표와 대학별 요강 요약, 입결 자료입니다.
-- **원장 칼럼**  
-  매달 입시 변화 정리와 지원 전략 칼럼을 올립니다.
+-   :material-map-marker-path:{ .lg } **학년별 로드맵**
+
+    지금 무엇을 해야 하는지, 학년별로 정리했습니다.
+
+-   :material-compass-outline:{ .lg } **전형 가이드**
+
+    학종·교과·논술·정시, 우리 아이에게 맞는 전형을 찾아보세요.
+
+-   :material-calendar-month-outline:{ .lg } **일정·자료**
+
+    연간 입시 일정표와 대학별 요강 요약, 입결 자료입니다.
+
+-   :material-pen:{ .lg } **원장 칼럼**
+
+    매달 입시 변화 정리와 지원 전략 칼럼을 올립니다.
 
 </div>
 
 ## 새 자료
 
+<div class="qr-recent" markdown>
+
 <!-- recent -->
 
-[태그로 모아 보기](tags.md){ .md-button }
+</div>

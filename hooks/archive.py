@@ -3,8 +3,9 @@
 하는 일
 1. 하위 메뉴 페이지(각 폴더의 index.md)에 `<!-- posts -->` 자리가 있으면,
    그 폴더의 글과 지정한 태그가 붙은 글을 최신순 목록으로 채운다.
-2. 홈(index.md)의 `<!-- recent -->` 자리에 사이트 전체 최신 글을 채운다.
-3. 글 수가 `min_posts`(기본 1)보다 적은 하위 메뉴는 메뉴에서 숨긴다.
+2. 본문의 %%CONSULT_URL%% 를 mkdocs.yml 의 consult_url 로 바꾼다.
+3. 홈(index.md)의 `<!-- recent -->` 자리에 사이트 전체 최신 글을 채운다.
+4. 글 수가 `min_posts`(기본 1)보다 적은 하위 메뉴는 메뉴에서 숨긴다.
    하위 메뉴가 모두 숨겨진 상단 메뉴도 함께 숨긴다.
 
 글(post)은 docs 아래의 .md 중 index.md, about/, tags.md 를 뺀 모든 파일이다.
@@ -156,6 +157,7 @@ def _render(posts: list[dict], here: str, empty: str) -> str:
 
 def on_page_markdown(markdown, page, config, files):
     src = page.file.src_uri
+    markdown = markdown.replace("%%CONSULT_URL%%", str(config.extra.get("consult_url", "")))
     if POSTS_MARK in markdown:
         listing = _listing(page.meta) or {"folder": posixpath.dirname(src)}
         markdown = markdown.replace(

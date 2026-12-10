@@ -14,8 +14,10 @@ theme:
     - search.suggest
     - search.highlight
   palette:
-    primary: teal
-    accent: deep orange
+    primary: custom
+    accent: custom
+  font:
+    text: Noto Sans KR
 
 # ---------------------------------------------------------------
 # 운영자가 바꾸는 값 (상담 폼, 밴드, 카카오톡, 블로그 주소)
@@ -39,12 +41,16 @@ plugins:
 
 extra_css:
   - assets/extra.css
+  - assets/theme.css
 
 markdown_extensions:
   - attr_list
   - md_in_html
   - tables
   - admonition
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - toc:
       permalink: true
       slugify: !!python/object/apply:pymdownx.slugs.slugify
