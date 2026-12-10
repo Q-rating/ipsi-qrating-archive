@@ -7,5 +7,9 @@
     {% if config.extra.kakao_url %}<a href="{{ config.extra.kakao_url }}" target="_blank" rel="noopener">카카오톡 채널</a>{% endif %}
     {% if config.extra.blog_url %}<a href="{{ config.extra.blog_url }}" target="_blank" rel="noopener">네이버 블로그</a>{% endif %}
   </nav>
+  <nav class="qr-footer__policy">
+    <a href="{{ base_url }}/about/privacy/"><strong>개인정보처리방침</strong></a>
+    <a href="{{ base_url }}/about/copyright/">저작권 안내</a>
+  </nav>
   <div class="md-copyright__highlight">© {{ config.copyright }} · 자료의 출처는 각 글 하단에 표기합니다.</div>
 </div>

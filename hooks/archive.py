@@ -7,6 +7,11 @@
 3. 홈(index.md)의 `<!-- recent -->` 자리에 사이트 전체 최신 글을 채운다.
 4. 글 수가 `min_posts`(기본 1)보다 적은 하위 메뉴는 메뉴에서 숨긴다.
    하위 메뉴가 모두 숨겨진 상단 메뉴도 함께 숨긴다.
+5. 홈의 `<!-- featured -->` 자리에 `featured: true` 글 중 가장 최근 1편을 큰 카드로 넣는다.
+6. 홈의 `<!-- latest:폴더:개수 -->` 자리에 그 폴더(예: roadmap)의 최신 글을 넣는다.
+7. 하위 메뉴 index.md 에 `corner: 코너명` 이 있으면, 그 폴더 글 맨 위에 코너 이름을 달고
+   목록에도 [코너명]을 붙인다 (원장 칼럼 연재 코너용).
+8. 상단 띠에 보여줄 최종 업데이트 날짜(config.extra.updated)를 정한다.
 
 글(post)은 docs 아래의 .md 중 index.md, about/, tags.md 를 뺀 모든 파일이다.
 글 맨 위 정보(front matter)에서 title, date, tags, summary 를 읽는다.
@@ -14,14 +19,21 @@
 
 from __future__ import annotations
 
+import datetime as _dt
+import logging
 import os
 import posixpath
+import re
 
 from mkdocs.structure.nav import Section
 from mkdocs.utils.meta import get_data
 
 POSTS_MARK = "<!-- posts -->"
 RECENT_MARK = "<!-- recent -->"
+FEATURED_MARK = "<!-- featured -->"
+LATEST_RE = re.compile(r"<!-- latest:([\w\-/]+):(\d+) -->")
+
+log = logging.getLogger("mkdocs.hooks.archive")
 
 _posts: list[dict] = []
 _index_meta: dict[str, dict] = {}
@@ -53,7 +65,14 @@ def on_files(files, config):
         if not f.src_uri.endswith(".md"):
             continue
         with open(f.abs_src_path, encoding="utf-8-sig") as fh:
-            markdown, meta = get_data(fh.read())
+            raw = fh.read()
+        markdown, meta = get_data(raw)
+        if raw.lstrip().startswith("---") and not meta:
+            # 맨 위 정보에 콜론(:) 등이 따옴표 없이 들어가면 날짜·태그가 모두 사라진다
+            log.warning(
+                "%s: 맨 위 정보(front matter)를 읽지 못했습니다. "
+                "제목에 콜론(:)이 있으면 제목을 따옴표로 감싸 주세요.", f.src_uri
+            )
         if posixpath.basename(f.src_uri) == "index.md":
             _index_meta[f.src_uri] = meta or {}
             continue
@@ -70,10 +89,24 @@ def on_files(files, config):
                 "date": str(meta.get("date") or ""),
                 "summary": str(meta.get("summary") or ""),
                 "tags": [str(t) for t in tags],
+                "featured": bool(meta.get("featured")),
             }
         )
     _posts.sort(key=lambda p: p["date"], reverse=True)
+    for p in _posts:
+        p["corner"] = _corner_of(p["folder"])
+    today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).date().isoformat()
+    config.extra["updated"] = today.replace("-", ".")
     return files
+
+
+def _corner_of(folder: str) -> str:
+    while folder:
+        meta = _index_meta.get(folder + "/index.md") or {}
+        if meta.get("corner"):
+            return str(meta["corner"])
+        folder = posixpath.dirname(folder)
+    return ""
 
 
 def _listing(meta: dict) -> dict | None:
@@ -146,12 +179,45 @@ def _render(posts: list[dict], here: str, empty: str) -> str:
     for p in posts:
         rel = posixpath.relpath(p["src"], base or ".")
         info = " · ".join([x for x in [p["date"], " · ".join(p["tags"])] if x])
-        line = f"- [{p['title']}]({rel})"
+        label = f"[{p['corner']}] " if p.get("corner") else ""
+        line = f"- {label}[{p['title']}]({rel})"
         if info:
             line += f' <span class="qr-meta">{info}</span>'
         if p["summary"]:
             line += f"  \n  {p['summary']}"
         lines.append(line)
+    return "\n".join(lines)
+
+
+def _featured(here: str) -> str:
+    picks = [p for p in _posts if p["featured"]]
+    if not picks:
+        return ""
+    p = picks[0]
+    rel = posixpath.relpath(p["src"], posixpath.dirname(here) or ".")
+    label = p["corner"] or "추천 자료"
+    info = " · ".join([x for x in [p["date"], " · ".join(p["tags"])] if x])
+    return (
+        '<div class="qr-featured" markdown>\n'
+        f'<p class="qr-featured__label">{label}</p>\n'
+        f'<p class="qr-featured__title" markdown>[{p["title"]}]({rel})</p>\n'
+        + (f'<p class="qr-featured__summary">{p["summary"]}</p>\n' if p["summary"] else "")
+        + (f'<p class="qr-meta">{info}</p>\n' if info else "")
+        + f'\n[자세히 보기]({rel}){{ .md-button .md-button--primary }}\n'
+        "</div>"
+    )
+
+
+def _latest(folder: str, n: int, here: str) -> str:
+    folder = folder.strip("/")
+    picked = [p for p in _posts if p["folder"] == folder or p["folder"].startswith(folder + "/")][:n]
+    if not picked:
+        return '<p class="qr-empty">곧 첫 자료가 올라옵니다.</p>'
+    base = posixpath.dirname(here) or "."
+    lines = []
+    for p in picked:
+        rel = posixpath.relpath(p["src"], base)
+        lines.append(f"- [{p['title']}]({rel}) <span class=\"qr-meta\">{p['date']}</span>")
     return "\n".join(lines)
 
 
@@ -163,6 +229,13 @@ def on_page_markdown(markdown, page, config, files):
         markdown = markdown.replace(
             POSTS_MARK, _render(_posts_for(listing), src, "아직 올라온 자료가 없습니다.")
         )
+    if FEATURED_MARK in markdown:
+        markdown = markdown.replace(FEATURED_MARK, _featured(src))
+    markdown = LATEST_RE.sub(lambda m: _latest(m.group(1), int(m.group(2)), src), markdown)
+    if _is_post(src):
+        corner = _corner_of(posixpath.dirname(src))
+        if corner:
+            markdown = f'<p class="qr-corner">{corner} · 원장 칼럼 연재</p>\n\n' + markdown
     if RECENT_MARK in markdown:
         n = int(config.extra.get("recent_count", 8))
         markdown = markdown.replace(

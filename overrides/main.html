@@ -2,9 +2,13 @@
 
 {# 상단 고정 띠: 모든 페이지 #}
 {% block announce %}
-  <a class="qr-announce" href="{{ config.extra.consult_url }}" target="_blank" rel="noopener">
-    우리 아이 입시, 혼자 고민하지 마세요 · <strong>1:1 상담 신청</strong> →
-  </a>
+  <div class="qr-topbar">
+    <span class="qr-topbar__date">최종 업데이트 {{ config.extra.updated }}</span>
+    <a class="qr-announce" href="{{ config.extra.consult_url }}" target="_blank" rel="noopener">
+      우리 아이 입시, 혼자 고민하지 마세요 · <strong>1:1 상담 신청</strong> →
+    </a>
+    <a class="qr-topbar__about" href="{{ base_url }}/about/director/">자료실 소개</a>
+  </div>
 {% endblock %}
 
 {# 본문 아래 상담 안내 + 화면 오른쪽 아래 떠 있는 버튼 #}

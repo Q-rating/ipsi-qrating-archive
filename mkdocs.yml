@@ -73,9 +73,9 @@ nav:
       - 대학별 요강 요약: data/yogang/index.md
       - 입결 자료: data/ipgyeol/index.md
   - 원장 칼럼:
-      - 월간 입시 변화 정리: column/monthly/index.md
-      - 전략 칼럼: column/strategy/index.md
-      - 합격 사례: column/cases/index.md
+      - 월간 입시 브리핑: column/monthly/index.md
+      - 원장의 전략 노트: column/strategy/index.md
+      - 합격 사례 리포트: column/cases/index.md
 
 # 글은 메뉴에 직접 넣지 않고, 각 하위 메뉴 페이지의 목록으로 연결됩니다
 not_in_nav: |

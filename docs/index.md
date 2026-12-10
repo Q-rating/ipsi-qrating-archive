@@ -17,30 +17,32 @@ hide:
 [예비고1·고1](roadmap/grade-1/index.md){ .qr-pill } [고2](roadmap/grade-2/index.md){ .qr-pill } [고3](roadmap/grade-3/index.md){ .qr-pill }
 </div>
 
+<!-- featured -->
+
 <div class="grid cards qr-cards" markdown>
 
--   :material-map-marker-path:{ .lg } **학년별 로드맵**
+-   :material-map-marker-path:{ .lg } **[학년별 로드맵](roadmap/grade-1/index.md)**
 
     지금 무엇을 해야 하는지, 학년별로 정리했습니다.
 
--   :material-compass-outline:{ .lg } **전형 가이드**
+    <!-- latest:roadmap:3 -->
+
+-   :material-compass-outline:{ .lg } **[전형 가이드](guide/hakjong/index.md)**
 
     학종·교과·논술·정시, 우리 아이에게 맞는 전형을 찾아보세요.
 
--   :material-calendar-month-outline:{ .lg } **일정·자료**
+    <!-- latest:guide:3 -->
+
+-   :material-calendar-month-outline:{ .lg } **[일정·자료](data/schedule/index.md)**
 
     연간 입시 일정표와 대학별 요강 요약, 입결 자료입니다.
 
--   :material-pen:{ .lg } **원장 칼럼**
+    <!-- latest:data:3 -->
 
-    매달 입시 변화 정리와 지원 전략 칼럼을 올립니다.
+-   :material-pen:{ .lg } **[원장 칼럼](column/monthly/index.md)**
 
-</div>
+    월간 입시 브리핑과 원장의 전략 노트를 연재합니다.
 
-## 새 자료
-
-<div class="qr-recent" markdown>
-
-<!-- recent -->
+    <!-- latest:column:3 -->
 
 </div>
