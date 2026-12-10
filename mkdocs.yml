@@ -1,0 +1,77 @@
+site_name: 입시Q레이팅 입시자료실
+site_description: 학년별 로드맵, 전형 가이드, 입시 일정과 자료, 원장 칼럼을 모은 입시Q레이팅 공개 자료실
+site_url: https://q-rating.github.io/ipsi-qrating-archive/
+copyright: 입시Q레이팅
+
+theme:
+  name: material
+  language: ko
+  custom_dir: overrides
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+  palette:
+    primary: teal
+    accent: deep orange
+
+# ---------------------------------------------------------------
+# 운영자가 바꾸는 값 (상담 폼, 카카오톡, 블로그 주소)
+# ---------------------------------------------------------------
+extra:
+  generator: false
+  consult_url: "#consult-form-pending"   # T5: 네이버 폼 주소로 교체
+  kakao_url: ""                          # 카카오톡 채널 주소 (없으면 비워 둠)
+  blog_url: ""                           # 네이버 블로그 주소
+  recent_count: 8                        # 홈 '새 자료'에 보일 글 수
+
+hooks:
+  - hooks/archive.py
+
+plugins:
+  - search:
+      lang: [ko, en]
+      separator: '[\s\-\.\,\(\)\[\]·/]+'
+  - tags
+
+extra_css:
+  - assets/extra.css
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - tables
+  - admonition
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+
+# 메뉴: 하위 메뉴는 글이 1편 이상 있을 때만 보입니다 (hooks/archive.py)
+nav:
+  - 홈: index.md
+  - 학년별 로드맵:
+      - 예비고1·고1: roadmap/grade-1/index.md
+      - 고2: roadmap/grade-2/index.md
+      - 고3: roadmap/grade-3/index.md
+  - 전형 가이드:
+      - 학생부종합: guide/hakjong/index.md
+      - 학생부교과: guide/gyogwa/index.md
+      - 논술·정시: guide/nonsul-jeongsi/index.md
+  - 일정·자료:
+      - 연간 입시 일정표: data/schedule/index.md
+      - 대학별 요강 요약: data/yogang/index.md
+      - 입결 자료: data/ipgyeol/index.md
+  - 원장 칼럼:
+      - 월간 입시 변화 정리: column/monthly/index.md
+      - 전략 칼럼: column/strategy/index.md
+      - 합격 사례: column/cases/index.md
+
+# 글은 메뉴에 직접 넣지 않고, 각 하위 메뉴 페이지의 목록으로 연결됩니다
+not_in_nav: |
+  /*/*/*.md
+  /about/*.md
+  /tags.md

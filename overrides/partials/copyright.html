@@ -1,0 +1,10 @@
+<div class="md-copyright qr-footer">
+  <nav class="qr-footer__links">
+    <a href="{{ base_url }}/about/director/">원장 소개</a>
+    <a href="{{ base_url }}/about/program/">컨설팅 프로그램</a>
+    <a href="{{ config.extra.consult_url }}" target="_blank" rel="noopener">1:1 상담 신청</a>
+    {% if config.extra.kakao_url %}<a href="{{ config.extra.kakao_url }}" target="_blank" rel="noopener">카카오톡 채널</a>{% endif %}
+    {% if config.extra.blog_url %}<a href="{{ config.extra.blog_url }}" target="_blank" rel="noopener">네이버 블로그</a>{% endif %}
+  </nav>
+  <div class="md-copyright__highlight">© {{ config.copyright }} · 자료의 출처는 각 글 하단에 표기합니다.</div>
+</div>

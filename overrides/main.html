@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{# 상단 고정 띠: 모든 페이지 #}
+{% block announce %}
+  <a class="qr-announce" href="{{ config.extra.consult_url }}" target="_blank" rel="noopener">
+    우리 아이 입시, 혼자 고민하지 마세요 · <strong>1:1 상담 신청</strong> →
+  </a>
+{% endblock %}
+
+{# 본문 아래 상담 안내 + 화면 오른쪽 아래 떠 있는 버튼 #}
+{% block content %}
+  {{ super() }}
+  {% if page and not page.is_homepage %}
+    <div class="qr-cta">
+      <p>이 자료가 도움이 되셨나요? 우리 아이 상황에 맞는 전략이 궁금하시면 상담을 신청해 주세요.</p>
+      <a class="md-button md-button--primary" href="{{ config.extra.consult_url }}" target="_blank" rel="noopener">1:1 상담 신청</a>
+    </div>
+  {% endif %}
+  <a class="qr-fab" href="{{ config.extra.consult_url }}" target="_blank" rel="noopener" aria-label="1:1 상담 신청">상담 신청</a>
+{% endblock %}
