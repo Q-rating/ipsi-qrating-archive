@@ -18,12 +18,13 @@ theme:
     accent: deep orange
 
 # ---------------------------------------------------------------
-# 운영자가 바꾸는 값 (상담 폼, 카카오톡, 블로그 주소)
+# 운영자가 바꾸는 값 (상담 폼, 밴드, 카카오톡, 블로그 주소)
 # ---------------------------------------------------------------
 extra:
   generator: false
-  consult_url: "#consult-form-pending"   # T5: 네이버 폼 주소로 교체
+  consult_url: "https://naver.me/5WUKwoCm"   # 상담 신청 네이버 폼
   kakao_url: ""                          # 카카오톡 채널 주소 (없으면 비워 둠)
+  band_url: "https://www.band.us/band/96022700/post"   # 네이버 밴드
   blog_url: ""                           # 네이버 블로그 주소
   recent_count: 8                        # 홈 '새 자료'에 보일 글 수
 

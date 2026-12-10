@@ -55,6 +55,7 @@ summary: 한 줄 요약 (목록과 검색 결과에 보입니다)
 ```yaml
 extra:
   consult_url: "https://form.naver.com/..."   # 상담 신청 폼 주소
+  band_url: "https://www.band.us/band/..."    # 네이버 밴드 (없으면 "")
   kakao_url: "https://pf.kakao.com/..."       # 카카오톡 채널 (없으면 "")
   blog_url: "https://blog.naver.com/..."      # 네이버 블로그
   recent_count: 8                              # 홈 '새 자료' 글 수
