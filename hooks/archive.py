@@ -372,10 +372,14 @@ def _article(markdown: str, page, files, config) -> str:
             + _render(recent, page, files, config, "", current=src)
             + "</div>"
         )
-    # 글 위: 게시판 목록 → 게시판 경로 → 제목·작성자 / 글 아래: 같은 목록
-    top = f"\n{related}\n\n" if related else ""
+    # 글 위: 게시판 경로 → 제목·작성자 / 글 아래: 같은 게시판 최근 글
+    # 글 위 목록은 빼고(사용자 지시 2026-12-17), 오른쪽 아래 '상담 신청' 위에 떠 있는 '목록' 버튼을 둔다.
     bottom = f'\n\n<div class="cafe-related--bottom">{related}</div>\n' if related else ""
-    markdown = top + crumb + body + bottom
+    fab = (
+        f'\n\n<a class="qr-fab qr-fab--list" href="{_href(board, page, files)}" '
+        f'aria-label="{html.escape(str(board_title))} 목록으로">☰ 목록</a>\n'
+    ) if board else ""
+    markdown = crumb + body + bottom + fab
     return markdown
 
 

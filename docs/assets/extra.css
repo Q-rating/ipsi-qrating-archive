@@ -45,3 +45,7 @@
 .md-typeset .qr-pages { background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.08); margin:1.2rem 0; line-height:0; }
 .md-typeset .qr-pages p { margin:0; }
 .md-typeset .qr-pages img { display:block; width:100%; margin:0; }
+/* 글 화면: '상담 신청' 버튼 위에 떠 있는 '목록' 버튼 (해당 게시판 목록으로) */
+a.qr-fab.qr-fab--list { bottom:4.4rem; background:#fff; color:#c9506d !important; border:1.5px solid #c9506d; }
+a.qr-fab.qr-fab--list:hover { background:#fdf0f3; filter:none; }
+@media print { .qr-fab--list { display:none; } }
