@@ -1,23 +1,23 @@
-/* 시안 B: 따뜻한 학부모 친화 (아이보리 배경, 딥그린 + 코랄) */
-:root{--md-primary-fg-color:#2f7d6d;--md-primary-fg-color--light:#4a9a89;--md-primary-fg-color--dark:#22594e;--md-accent-fg-color:#f08a5d;--md-typeset-a-color:#2f7d6d;--md-default-bg-color:#fbf8f3;}
-.md-header,.md-tabs{background:#fbf8f3;color:#2f3b37;box-shadow:none}.md-header{border-bottom:1px solid #ece4d8}
-.md-tabs__link{color:#55625d;font-weight:500}.md-tabs__link--active{color:#2f7d6d}
-.md-search__input{background:#fff;color:#2f3b37}.md-search__input::placeholder{color:#8a948f}.md-search__icon{color:#8a948f}
-.md-banner{background:#2f7d6d}.qr-announce{color:#fff!important}
-.md-typeset .qr-hero{padding:2.6rem 2.2rem;background:#fff;border-radius:1.2rem;box-shadow:0 6px 24px rgba(47,125,109,.10);margin-bottom:1.6rem}
-.qr-hero__eyebrow{color:#f08a5d;font-weight:700;margin:0}
-.md-typeset .qr-hero__title{color:#2f3b37;font-size:2rem;font-weight:700;line-height:1.35;margin:.4rem 0 .8rem}
+/* 시안 B 밝은 버전(2026-12-16): 채도 높인 그린 #0a9370 + 코랄 #ff7a45, 민트빛 배경 */
+:root{--md-primary-fg-color:#0a9370;--md-primary-fg-color--light:#2fc49a;--md-primary-fg-color--dark:#066e55;--md-accent-fg-color:#ff7a45;--md-typeset-a-color:#087f61;--md-default-bg-color:#f2fbf7;}
+.md-header,.md-tabs{background:#f2fbf7;color:#1f2d29;box-shadow:none}.md-header{border-bottom:1px solid #d6efe6}
+.md-tabs__link{color:#55625d;font-weight:500}.md-tabs__link--active{color:#0a9370}
+.md-search__input{background:#fff;color:#1f2d29}.md-search__input::placeholder{color:#8a948f}.md-search__icon{color:#8a948f}
+.md-banner{background:#0a9370}.qr-announce{color:#fff!important}
+.md-typeset .qr-hero{padding:2.6rem 2.2rem;background:#fff;border-radius:1.2rem;box-shadow:0 6px 24px rgba(10,147,112,.10);margin-bottom:1.6rem}
+.qr-hero__eyebrow{color:#ff7a45;font-weight:700;margin:0}
+.md-typeset .qr-hero__title{color:#1f2d29;font-size:2rem;font-weight:700;line-height:1.35;margin:.4rem 0 .8rem}
 .qr-hero__lead{color:#5c6763}
 .md-typeset .qr-hero .md-button{border-radius:2rem}
-.md-typeset .qr-hero .md-button--primary{background:#f08a5d;border-color:#f08a5d;color:#fff}
+.md-typeset .qr-hero .md-button--primary{background:#ff7a45;border-color:#ff7a45;color:#fff}
 .qr-grades{display:grid;grid-template-columns:auto repeat(3,1fr);gap:.8rem;align-items:center;margin-bottom:1.6rem}
-.qr-grades__label{font-weight:700;color:#2f3b37}
-.md-typeset .qr-pill{display:block;text-align:center;padding:.9rem;background:#e6f2ee;border-radius:1rem;color:#22594e;font-weight:700;font-size:1rem}
+.qr-grades__label{font-weight:700;color:#1f2d29}
+.md-typeset .qr-pill{display:block;text-align:center;padding:.9rem;background:#dcf7ee;border-radius:1rem;color:#066e55;font-weight:700;font-size:1rem}
 .md-typeset .qr-cards>ul>li{background:#fff;border:none!important;border-radius:1rem;box-shadow:0 4px 16px rgba(0,0,0,.05)}
-.md-typeset .qr-cards .lg{color:#f08a5d;width:2em;height:2em;display:block;margin-bottom:.4rem}
+.md-typeset .qr-cards .lg{color:#ff7a45;width:2em;height:2em;display:block;margin-bottom:.4rem}
 .md-typeset .qr-recent li{background:#fff;border-radius:.8rem;padding:.6rem .9rem;list-style:none;margin-left:0}
 .md-typeset .qr-recent ul{padding-left:0;margin-left:0}
-.qr-fab{background:#f08a5d}
+.qr-fab{background:#ff7a45}
 @media screen and (max-width:44.9375em){.qr-grades{grid-template-columns:repeat(3,1fr)}.qr-grades__label{grid-column:1/-1}}
 
 .md-typeset .qr-cards>ul{grid-template-columns:repeat(2,minmax(0,1fr))}

@@ -1,8 +1,8 @@
 /* =============================================================
    네이버 카페형 프레임 (구조와 느낌만 참고, 로고·상표는 쓰지 않음)
-   색: 시안 B 딥그린 #2f7d6d, 코랄 #f08a5d 유지
+   색: 시안 B 딥그린 #0a9370, 코랄 #ff7a45 유지
    ============================================================= */
-:root { --cafe-line:#e5e5e5; --cafe-line-soft:#f0f0f0; --cafe-text:#333; --cafe-sub:#8a8a8a; --cafe-green:#2f7d6d; --cafe-coral:#f08a5d; }
+:root { --cafe-line:#e5e5e5; --cafe-line-soft:#f0f0f0; --cafe-text:#333; --cafe-sub:#8a8a8a; --cafe-green:#0a9370; --cafe-green-text:#087f61; --cafe-coral:#ff7a45; }
 
 body, .md-main { background:#fff; }
 .md-grid { max-width:1080px; }
@@ -14,15 +14,15 @@ body, .md-main { background:#fff; }
 .md-header__topic:first-child { font-weight:700; }
 
 /* 카페 배너 */
-.cafe-banner { background:#fbf8f3; padding:16px 0 0; }
+.cafe-banner { background:#f2fbf7; padding:16px 0 0; }
 .cafe-banner__inner { display:flex; align-items:center; gap:28px;
   max-width:1080px; height:170px; margin:0 auto; padding:0 40px; box-sizing:border-box;
   color:#fff !important; text-decoration:none;
   background:
-    radial-gradient(circle at 88% 30%, rgba(240,138,93,.55) 0 70px, transparent 71px),
-    radial-gradient(circle at 78% 85%, rgba(255,255,255,.14) 0 90px, transparent 91px),
+    radial-gradient(circle at 88% 30%, rgba(255,138,80,.92) 0 70px, transparent 71px),
+    radial-gradient(circle at 78% 85%, rgba(255,214,102,.45) 0 90px, transparent 91px),
     radial-gradient(circle at 96% 95%, rgba(255,255,255,.10) 0 50px, transparent 51px),
-    linear-gradient(120deg, #22594e 0%, #2f7d6d 55%, #4a9a89 100%); }
+    linear-gradient(120deg, #066e55 0%, #0a9370 55%, #2fc49a 100%); }
 .cafe-banner__text { display:flex; flex-direction:column; gap:6px; }
 .cafe-banner__logo { flex:0 0 auto; display:flex; align-items:center; padding-right:28px; border-right:1px solid rgba(255,255,255,.35); }
 .cafe-banner__logo img { width:96px; height:auto; display:block; }
@@ -46,7 +46,7 @@ body, .md-main { background:#fff; }
 .cafe-info { border:1px solid var(--cafe-line); padding:0 14px 14px; margin-bottom:14px; background:#fff; }
 .cafe-info p { margin:0; }
 .cafe-info__tab { margin:0 -14px 12px !important; padding:10px 14px; border-bottom:1px solid var(--cafe-line);
-  font-weight:700; color:var(--cafe-green); }
+  font-weight:700; color:var(--cafe-green-text); }
 .cafe-info__manager { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
 .cafe-info__since { color:var(--cafe-sub); font-size:12px; }
 .cafe-info__stat { list-style:none; margin:0 0 12px; padding:10px 0 0; border-top:1px solid var(--cafe-line-soft); }
@@ -54,15 +54,15 @@ body, .md-main { background:#fff; }
 .cafe-info__stat span { color:var(--cafe-sub); }
 
 .cafe-avatar { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px;
-  border-radius:50%; background:#e6f2ee; color:var(--cafe-green); font-weight:800; font-size:16px; }
+  border-radius:50%; background:#dcf7ee; color:var(--cafe-green-text); font-weight:800; font-size:16px; }
 .cafe-badge { display:inline-block; padding:0 5px; border:1px solid var(--cafe-green); border-radius:3px;
-  color:var(--cafe-green); font-size:11px; line-height:16px; font-weight:500; vertical-align:1px; }
+  color:var(--cafe-green-text); font-size:11px; line-height:16px; font-weight:500; vertical-align:1px; }
 
 .cafe-btn { display:block; text-align:center; padding:9px 0; margin-top:6px; border:1px solid var(--cafe-line);
   border-radius:4px; background:#fff; color:var(--cafe-text) !important; font-size:13px; font-weight:700; }
 .cafe-btn:hover { background:#f7f7f7; }
-.cafe-btn--primary { background:var(--cafe-green); border-color:var(--cafe-green); color:#fff !important; }
-.cafe-btn--primary:hover { background:#22594e; }
+.cafe-btn--primary { background:var(--cafe-green); border-color:var(--cafe-green-text); color:#fff !important; }
+.cafe-btn--primary:hover { background:#066e55; }
 
 /* 게시판 메뉴 */
 .cafe-menu ul { list-style:none; margin:0; padding:0; }
@@ -70,7 +70,7 @@ body, .md-main { background:#fff; }
 .cafe-menu li a { color:var(--cafe-text); flex:0 1 auto; }
 .cafe-menu li a:hover { text-decoration:underline; }
 .cafe-menu li em { margin-left:auto; font-style:normal; color:var(--cafe-sub); font-size:12px; }
-.cafe-menu li.is-on a { color:var(--cafe-green); font-weight:700; }
+.cafe-menu li.is-on a { color:var(--cafe-green-text); font-weight:700; }
 .cafe-menu__top { border-top:2px solid var(--cafe-text); border-bottom:1px solid var(--cafe-line); padding:6px 0 !important; }
 .cafe-menu__top li a { font-weight:700; }
 .cafe-menu__group { padding:8px 0; border-bottom:1px solid var(--cafe-line); }
@@ -100,15 +100,15 @@ body, .md-main { background:#fff; }
 .md-typeset table.cafe-board th.cafe-board__writer { text-align:left; }
 .md-typeset table.cafe-board .cafe-board__subj a { color:var(--cafe-text); }
 .md-typeset table.cafe-board .cafe-board__subj a:hover { text-decoration:underline; }
-.md-typeset .cafe-board__head { color:var(--cafe-green); font-weight:500; }
+.md-typeset .cafe-board__head { color:var(--cafe-green-text); font-weight:500; }
 .md-typeset .cafe-board__summary { display:block; margin-top:3px; color:var(--cafe-sub); font-size:12px;
   overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-.md-typeset table.cafe-board tr.is-current td { background:#f3f8f6; }
-.md-typeset table.cafe-board tr.is-current .cafe-board__subj a { font-weight:700; color:var(--cafe-green); }
+.md-typeset table.cafe-board tr.is-current td { background:#e7f8f1; }
+.md-typeset table.cafe-board tr.is-current .cafe-board__subj a { font-weight:700; color:var(--cafe-green-text); }
 
 /* 글 보기 */
 .md-typeset .cafe-article__board { margin:0 0 6px; font-size:13px; }
-.md-typeset .cafe-article__board a { color:var(--cafe-green); font-weight:500; }
+.md-typeset .cafe-article__board a { color:var(--cafe-green-text); font-weight:500; }
 .md-typeset .cafe-article__meta { display:flex; align-items:center; gap:10px; padding:4px 0 18px; margin-bottom:24px;
   border-bottom:1px solid var(--cafe-line); }
 .md-typeset .cafe-article__meta p { margin:0; line-height:1.5; }
@@ -119,14 +119,14 @@ body, .md-main { background:#fff; }
 .md-typeset .md-tags { margin:0 0 6px; }
 .md-typeset .md-tag { background:#f3f3f3; color:#666; font-size:11px; font-weight:400; padding:2px 8px; border-radius:10px; }
 .md-typeset .md-tag::before { content:"#"; }
-.md-typeset .md-tag:hover { background:#e6f2ee; color:var(--cafe-green); }
+.md-typeset .md-tag:hover { background:#dcf7ee; color:var(--cafe-green-text); }
 .md-typeset .cafe-related { margin-top:40px; padding-top:18px; border-top:1px solid var(--cafe-line); }
 .md-typeset .cafe-related__title { margin:0; font-size:14px; }
-.md-typeset .cafe-related__title strong { color:var(--cafe-green); }
+.md-typeset .cafe-related__title strong { color:var(--cafe-green-text); }
 .md-typeset .cafe-related__more { text-align:right; margin:0; }
 .md-typeset .cafe-related__more .cafe-btn { display:inline-block; padding:7px 22px; }
 .md-typeset .qr-pages { box-shadow:none; border:1px solid var(--cafe-line-soft); }
-.qr-cta { border-radius:4px; background:#f7faf9; border-color:#dbe9e4; }
+.qr-cta { border-radius:4px; background:#effbf6; border-color:#c4ecdd; }
 
 /* 홈: 공지, 전체글, 게시판별 미니 목록 */
 .md-typeset .cafe-notice { border:1px solid var(--cafe-line); padding:6px 14px; margin-bottom:16px; font-size:13px; }
@@ -177,7 +177,7 @@ body, .md-main { background:#fff; }
   .cafe-menu li { padding:11px 10px; flex:0 0 auto; border-bottom:2px solid transparent; }
   .cafe-menu__group li { padding-left:10px; }
   .cafe-menu__group li::before { display:none; }
-  .cafe-menu li.is-on { border-bottom-color:var(--cafe-green); }
+  .cafe-menu li.is-on { border-bottom-color:var(--cafe-green-text); }
   .cafe-menu li em { margin-left:2px; }
   .cafe-menu li a { font-weight:500; }
   .md-content__inner { margin:0 .8rem 1.2rem; }
@@ -194,9 +194,9 @@ body, .md-main { background:#fff; }
   .md-typeset .cafe-minis { grid-template-columns:1fr; }
   .md-typeset table.cafe-board .cafe-board__subj { min-width:0; max-width:100%; overflow:hidden; }
   .cafe-banner__inner { background:
-    radial-gradient(circle at 92% 20%, rgba(240,138,93,.5) 0 34px, transparent 35px),
-    radial-gradient(circle at 82% 100%, rgba(255,255,255,.12) 0 46px, transparent 47px),
-    linear-gradient(120deg, #22594e 0%, #2f7d6d 60%, #4a9a89 100%); }
+    radial-gradient(circle at 92% 20%, rgba(255,138,80,.92) 0 34px, transparent 35px),
+    radial-gradient(circle at 82% 100%, rgba(255,214,102,.45) 0 46px, transparent 47px),
+    linear-gradient(120deg, #066e55 0%, #0a9370 60%, #2fc49a 100%); }
 }
 @media print { .cafe-side, .cafe-banner, .cafe-related { display:none; } }
 .md-footer-meta .md-copyright__highlight { color:#888 !important; }

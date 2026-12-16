@@ -20,23 +20,23 @@
 @media screen and (max-width:44.9375em) { .qr-topbar__date, .qr-topbar__about { display:none; } }
 /* 대표 자료 카드 */
 .md-typeset .qr-featured { margin:1.6rem 0; padding:1.4rem 1.6rem; border-radius:1rem; background:#fff;
-  border:1px solid rgba(47,125,109,.18); border-left:6px solid var(--qr-coral, #f08a5d); box-shadow:0 4px 16px rgba(47,125,109,.08); }
+  border:1px solid rgba(10,147,112,.18); border-left:6px solid var(--qr-coral, #ff7a45); box-shadow:0 4px 16px rgba(10,147,112,.08); }
 .md-typeset .qr-featured p { margin:.3rem 0; }
 .md-typeset .qr-featured__label { display:inline-block; font-size:.68rem; font-weight:700; color:#fff;
-  background:var(--qr-coral, #f08a5d); padding:.15rem .6rem; border-radius:1rem; }
+  background:var(--qr-coral, #ff7a45); padding:.15rem .6rem; border-radius:1rem; }
 .md-typeset .qr-featured__title { font-size:1.15rem; font-weight:700; line-height:1.4; }
 .md-typeset .qr-featured__title a { color:var(--md-default-fg-color); }
 .md-typeset .qr-featured__summary { color:var(--md-default-fg-color--light); }
 .md-typeset .qr-featured .qr-meta { margin-left:0; }
 .md-typeset .qr-featured .md-button { margin-top:.6rem; }
 /* 카드 안 최신 글 */
-.md-typeset .qr-cards li ul { margin:.6rem 0 0; padding-top:.5rem; border-top:1px dashed rgba(47,125,109,.25); list-style:none; }
+.md-typeset .qr-cards li ul { margin:.6rem 0 0; padding-top:.5rem; border-top:1px dashed rgba(10,147,112,.25); list-style:none; }
 .md-typeset .qr-cards li ul li { margin:.25rem 0 !important; padding:0 !important; border:0 !important; box-shadow:none !important; background:none !important; font-size:.72rem; line-height:1.45; }
 .md-typeset .qr-cards li ul li .qr-meta { display:block; margin-left:0; }
-.md-typeset .qr-cards .qr-empty { font-size:.72rem; margin:.6rem 0 0; padding-top:.5rem; border-top:1px dashed rgba(47,125,109,.25); }
+.md-typeset .qr-cards .qr-empty { font-size:.72rem; margin:.6rem 0 0; padding-top:.5rem; border-top:1px dashed rgba(10,147,112,.25); }
 /* 연재 코너 표시 */
 .md-typeset .qr-corner { display:inline-block; font-size:.7rem; font-weight:700; color:var(--md-primary-fg-color);
-  background:rgba(47,125,109,.1); padding:.2rem .7rem; border-radius:1rem; margin-bottom:0; }
+  background:rgba(10,147,112,.1); padding:.2rem .7rem; border-radius:1rem; margin-bottom:0; }
 /* 푸터 정책 링크 */
 .qr-footer__policy { margin:.3rem 0; }
 .qr-footer__policy a { margin-right:1rem; }
