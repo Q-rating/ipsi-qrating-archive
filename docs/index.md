@@ -7,7 +7,6 @@ hide:
 # 입시Q레이팅 입시자료실 홈 { .cafe-sr }
 
 <div class="cafe-notice" markdown>
-<p class="cafe-notice__row"><span class="cafe-label">공지</span> <a href="about/director/">입시Q레이팅 입시자료실을 소개합니다</a></p>
 <p class="cafe-notice__row"><span class="cafe-label">공지</span> <a href="%%CONSULT_URL%%" target="_blank" rel="noopener">우리 아이 맞춤 1:1 상담 신청 안내</a></p>
 <p class="cafe-notice__row"><span class="cafe-label">공지</span> <a href="about/copyright/">자료 이용과 저작권 안내</a></p>
 </div>

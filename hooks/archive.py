@@ -431,7 +431,7 @@ def on_page_markdown(markdown, page, config, files):
     if _is_post(src):
         markdown = _article(markdown, page, files, config)
     if RECENT_MARK in markdown:
-        n = int(config.extra.get("recent_count", 8))
+        n = int(config.extra.get("recent_count", 7))
         markdown = markdown.replace(
             RECENT_MARK, _render(_posts[:n], page, files, config, "곧 첫 자료가 올라옵니다.")
         )
