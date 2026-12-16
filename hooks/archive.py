@@ -291,6 +291,21 @@ def _article(markdown: str, page, files, config) -> str:
         f'<div><p class="cafe-article__writer"><strong>{writer}</strong> <span class="cafe-badge">매니저</span></p>'
         f'<p class="cafe-article__date">{date}</p></div></div>\n\n'
     )
+    tts = page.meta.get("tts")
+    if tts:
+        # 듣기 버튼: tts 에 원고(.txt) 경로를 주면 그 원고를, true 면 본문을 읽는다 (assets/tts.js)
+        script = ""
+        if isinstance(tts, str):
+            script = f' data-src="{html.escape(_href(posixpath.normpath(posixpath.join(posixpath.dirname(src), tts)), page, files))}"'
+        meta = meta.rstrip("\n") + (
+            f'\n\n<div class="qr-tts"{script} hidden>'
+            '<button type="button" class="qr-tts__play" aria-label="글 듣기">🔊 듣기</button>'
+            '<button type="button" class="qr-tts__stop" aria-label="그만 듣기" disabled>■ 정지</button>'
+            '<label class="qr-tts__rate">속도 <select aria-label="읽기 속도">'
+            '<option value="0.8">0.8배</option><option value="1" selected>1배</option>'
+            '<option value="1.2">1.2배</option><option value="1.5">1.5배</option></select></label>'
+            '<p class="qr-tts__now" aria-live="polite"></p></div>\n\n'
+        )
     lines = markdown.split("\n")
     for i, line in enumerate(lines):
         if line.startswith("# "):

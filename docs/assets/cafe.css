@@ -236,3 +236,14 @@ body, .md-main { background:#fff; }
 .md-typeset .cafe-related table.cafe-board { margin:8px 0 0; }
 .md-typeset .cafe-related .cafe-board__summary { display:none; }
 .md-typeset .cafe-related table.cafe-board td { padding:8px 6px; }
+
+/* 글 듣기 (assets/tts.js) */
+.md-typeset .qr-tts { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:-6px 0 22px; padding:10px 12px; background:#fdf5f7; border:1px solid #f1d6de; border-radius:10px; }
+.md-typeset .qr-tts button { cursor:pointer; padding:6px 14px; font:inherit; font-size:13px; font-weight:700; border-radius:999px; border:1px solid var(--cafe-green); background:#fff; color:var(--cafe-green-text); }
+.md-typeset .qr-tts .qr-tts__play { background:var(--cafe-green); color:#fff; }
+.md-typeset .qr-tts button:disabled { opacity:.4; cursor:default; }
+.md-typeset .qr-tts__rate { font-size:12px; color:#777; margin-left:auto; }
+.md-typeset .qr-tts__rate select { font:inherit; font-size:12px; padding:3px 4px; border:1px solid #ddd; border-radius:6px; background:#fff; }
+.md-typeset .qr-tts__now { flex-basis:100%; margin:2px 0 0; font-size:13px; color:#555; line-height:1.5; }
+.md-typeset .qr-tts__now:empty { display:none; }
+.md-typeset .qr-tts__note { margin:0; font-size:13px; color:#777; }
