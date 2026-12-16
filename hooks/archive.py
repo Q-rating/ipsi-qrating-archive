@@ -355,12 +355,8 @@ def _featured(here: str) -> str:
 
 def _latest(folder: str, n: int, here: str) -> str:
     folder = folder.strip("/")
-    # 그 폴더의 글 + 그 아래 게시판들이 태그로 모아 보여주는 글 (왼쪽 메뉴 글 수와 맞춘다)
+    # 그 메뉴 폴더에 실제로 올린 글만 (글은 한 메뉴에만 올라가며, 다른 메뉴 목록에 겹쳐 나오지 않는다)
     srcs = {p["src"] for p in _posts if p["folder"] == folder or p["folder"].startswith(folder + "/")}
-    for idx, meta in _index_meta.items():
-        listing = _listing(meta or {})
-        if listing and idx.startswith(folder + "/"):
-            srcs.update(p["src"] for p in _posts_for(listing))
     picked = [p for p in _posts if p["src"] in srcs][:n]
     if not picked:
         return '<p class="qr-empty">곧 첫 자료가 올라옵니다.</p>'

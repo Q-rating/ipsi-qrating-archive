@@ -2,7 +2,6 @@
 title: 학종 나침반
 listing:
   folder: analysis/hakjong
-  tag: 학종
 ---
 
 # 학종 나침반
