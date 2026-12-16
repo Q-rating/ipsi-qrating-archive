@@ -29,6 +29,7 @@ extra:
   band_url: "https://www.band.us/band/96022700/post"   # 네이버 밴드
   blog_url: ""                           # 네이버 블로그 주소
   recent_count: 8                        # 홈 '새 자료'에 보일 글 수
+  cafe_title: "꿈을 빚는 서가"              # 배너 큰 제목
   # 카페형 화면 왼쪽 '카페정보' 상자
   cafe_manager: "입시Q레이팅"              # 글 작성자·매니저로 보일 이름
   cafe_since: "2022.12"                    # 개설 시기
