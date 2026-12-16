@@ -226,3 +226,7 @@ body, .md-main { background:#fff; }
   .cafe-menu li > a, .cafe-menu li > .cafe-new, .cafe-menu li > em { grid-row:1; }
   .cafe-menu li .cafe-hint { grid-row:2; grid-column:1 / -1; margin-left:0; font-size:10px; line-height:1.2; }
 }
+/* 홈 목록 제목 옆 원래 뜻 */
+.md-typeset .cafe-section__head .cafe-hint, .md-typeset .cafe-mini__head .cafe-hint { font-size:11px; font-weight:400; color:#a0a0a0; margin-left:6px; }
+.md-typeset .cafe-section__head a .cafe-hint { margin-left:4px; margin-right:2px; }
+@media screen and (max-width:59.9375em) { .md-typeset .cafe-section__head .cafe-hint, .md-typeset .cafe-mini__head .cafe-hint { display:inline; } }
