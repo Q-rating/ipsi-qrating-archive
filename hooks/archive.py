@@ -23,6 +23,7 @@
 from __future__ import annotations
 
 import datetime as _dt
+import hashlib
 import html
 import logging
 import os
@@ -392,3 +393,29 @@ def on_page_markdown(markdown, page, config, files):
             RECENT_MARK, _render(_posts[:n], page, files, config, "곧 첫 자료가 올라옵니다.")
         )
     return markdown
+
+
+_ASSET_RE = re.compile(r'((?:href|src)="[^"]*assets/(?:extra|theme|cafe)\.css|(?:href|src)="[^"]*assets/tts\.js)"')
+_asset_ver: dict[str, str] = {}
+
+
+def _ver(config) -> str:
+    """CSS·JS 내용으로 만든 짧은 버전값. 파일이 바뀌면 주소가 바뀌어 브라우저가 옛 파일을 쓰지 않는다."""
+    if "v" not in _asset_ver:
+        h = hashlib.md5()
+        for name in ("extra.css", "theme.css", "cafe.css", "tts.js"):
+            path = os.path.join(config["docs_dir"], "assets", name)
+            if os.path.exists(path):
+                with open(path, "rb") as fh:
+                    h.update(fh.read())
+        _asset_ver["v"] = h.hexdigest()[:8]
+    return _asset_ver["v"]
+
+
+def on_pre_build(config):
+    _asset_ver.clear()
+
+
+def on_post_page(output, page, config):
+    v = _ver(config)
+    return _ASSET_RE.sub(lambda m: f'{m.group(1)}?v={v}"', output)
