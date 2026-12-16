@@ -208,3 +208,5 @@ body, .md-main { background:#fff; }
   .cafe-banner__slogan { font-size:10px; top:28%; }
 }
 @media screen and (max-width:76.2344em) { .md-header__button.md-logo { display:inline-block; } }
+/* 상단 띠: 업데이트 날짜만 */
+@media screen and (max-width:44.9375em) { .qr-topbar { justify-content:center; } .qr-topbar__date { display:inline !important; } }
