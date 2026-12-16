@@ -63,6 +63,7 @@ extra_css:
 
 extra_javascript:
   - assets/tts.js
+  - assets/years.js
 
 markdown_extensions:
   - attr_list

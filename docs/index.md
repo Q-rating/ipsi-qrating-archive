@@ -12,9 +12,8 @@ hide:
 <p class="cafe-notice__row"><span class="cafe-label">공지</span> <a href="about/copyright/">자료 이용과 저작권 안내</a></p>
 </div>
 
-<div class="qr-grades" markdown>
-<span class="qr-grades__label">학년별로 바로 보기</span>
-[예비고1·고1](grade/1/index.md){ .qr-pill } [고2](grade/2/index.md){ .qr-pill } [고3](grade/3/index.md){ .qr-pill }
+<div class="qr-grades">
+<!-- years -->
 </div>
 
 <!-- featured -->

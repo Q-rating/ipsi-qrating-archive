@@ -1,7 +1,7 @@
 ---
 title: "[원문] 2027학년도 연세대 정시모집 요강"
 date: 2026-12-16
-tags: [고3, 정시]
+tags: [2027학년도]
 summary: 연세대학교 서울캠퍼스 2027학년도 정시모집 요강 원문(70쪽). 일반전형 계열별 전형방법, 고른기회전형, 학생부 점수 반영방법.
 ---
 
@@ -21,7 +21,7 @@ summary: 연세대학교 서울캠퍼스 2027학년도 정시모집 요강 원�
 - 고른기회전형(연세한마음학생, 농어촌학생, 특성화고교졸업자, 특수교육대상자)
 - 학교생활기록부 점수 반영방법, 전형 일정과 전형료
 
-<a class="qr-linkcard" href="../../../analysis/plan/2026-12-16-yonsei-2028-vs-2027/"><img src="../../../analysis/plan/yonsei-2028/page-01.jpg" alt=""><span class="qr-linkcard__body"><span class="qr-linkcard__label">📊 함께 보면 좋은 분석 글</span><span class="qr-linkcard__title">연세대 2028 vs 2027 전형 비교: 수시는 학종으로, 정시는 학생부로</span><span class="qr-linkcard__desc">2028학년도 정시가 어떻게 바뀌는지 10쪽으로 정리했습니다. 쪽별 듣기 기능도 있어요.</span></span><span class="qr-linkcard__go">분석 글 보기 →</span></a>
+<a class="qr-linkcard" href="../../../analysis/plan/2026-12-16-yonsei-2028-vs-2027/"><img src="../../../analysis/plan/yonsei-2028/page-01.jpg" alt="" width="84" height="110" loading="lazy" style="object-fit:cover;object-position:left top"><span class="qr-linkcard__body"><span class="qr-linkcard__label">📊 함께 보면 좋은 분석 글</span><span class="qr-linkcard__title">연세대 2028 vs 2027 전형 비교: 수시는 학종으로, 정시는 학생부로</span><span class="qr-linkcard__desc">2028학년도 정시가 어떻게 바뀌는지 10쪽으로 정리했습니다. 쪽별 듣기 기능도 있어요.</span></span><span class="qr-linkcard__go">분석 글 보기 →</span></a>
 
 !!! note "확인해 주세요"
     모집요강은 대교협 승인에 따라 일부 바뀔 수 있습니다. 원서접수 전에는 연세대학교 입학처 홈페이지의 최종 공지를 확인하세요.
