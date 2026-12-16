@@ -29,6 +29,9 @@ extra:
   band_url: "https://www.band.us/band/96022700/post"   # 네이버 밴드
   blog_url: ""                           # 네이버 블로그 주소
   recent_count: 8                        # 홈 '새 자료'에 보일 글 수
+  cafe_title: "너만의 별을 찾아서..."           # 배너 큰 제목
+  cafe_slogan: "처음부터 2028"            # 배너 로고 옆 문구
+  header_name: "입시Q레이팅"                # 헤더 검색 왼쪽 이름
   # 카페형 화면 왼쪽 '카페정보' 상자
   cafe_manager: "입시Q레이팅"              # 글 작성자·매니저로 보일 이름
   cafe_since: "2022.12"                    # 개설 시기

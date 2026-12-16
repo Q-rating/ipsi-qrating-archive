@@ -17,10 +17,6 @@
 {% block announce %}
   <div class="qr-topbar">
     <span class="qr-topbar__date">최종 업데이트 {{ config.extra.updated }}</span>
-    <a class="qr-announce" href="{{ config.extra.consult_url }}" target="_blank" rel="noopener">
-      우리 아이 입시, 혼자 고민하지 마세요 · <strong>1:1 상담 신청</strong> →
-    </a>
-    <a class="qr-topbar__about" href="{{ base_url }}/about/director/">자료실 소개</a>
   </div>
 {% endblock %}
 
@@ -28,11 +24,14 @@
 {% block hero %}
   <div class="cafe-banner">
     <a class="cafe-banner__inner" href="{{ nav.homepage.url | url }}">
-      <span class="cafe-banner__logo"><img src="{{ 'assets/logo-white.svg' | url }}" alt="Q Rating 로고"></span>
+      <span class="cafe-banner__logo">
+        <span class="cafe-banner__mark">
+          <img src="{{ 'assets/logo.svg' | url }}" alt="Q Rating 로고">
+          {% if config.extra.cafe_slogan %}<span class="cafe-banner__slogan">{{ config.extra.cafe_slogan }}</span>{% endif %}
+        </span>
+      </span>
       <span class="cafe-banner__text">
-      <span class="cafe-banner__eyebrow">{{ config.extra.cafe_region }} · 입시 컨설팅 자료실</span>
-      <span class="cafe-banner__title">{{ config.site_name }}</span>
-      <span class="cafe-banner__lead">학년별 로드맵 · 전형 가이드 · 입시 일정 · 원장 칼럼</span>
+      <span class="cafe-banner__title">{{ config.extra.cafe_title or config.site_name }}</span>
       </span>
     </a>
   </div>
@@ -56,7 +55,6 @@
   {% endif %}
   <aside class="cafe-side" aria-label="카페 메뉴">
     <section class="cafe-info">
-      <p class="cafe-info__tab">카페정보</p>
       <div class="cafe-info__manager">
         <span class="cafe-avatar" aria-hidden="true">Q</span>
         <div>
@@ -64,11 +62,6 @@
           <p class="cafe-info__since">since {{ config.extra.cafe_since }}</p>
         </div>
       </div>
-      <ul class="cafe-info__stat">
-        <li><span>지역</span> {{ config.extra.cafe_region }}</li>
-        <li><span>자료</span> {{ cafe.total or 0 }}편</li>
-        <li><span>업데이트</span> {{ config.extra.updated }}</li>
-      </ul>
       <a class="cafe-btn cafe-btn--primary" href="{{ config.extra.consult_url }}" target="_blank" rel="noopener">1:1 상담 신청</a>
       {% if config.extra.band_url %}
         <a class="cafe-btn" href="{{ config.extra.band_url }}" target="_blank" rel="noopener">네이버 밴드 함께하기</a>
