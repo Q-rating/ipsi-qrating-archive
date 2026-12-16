@@ -249,3 +249,10 @@ body, .md-main { background:#fff; }
 .md-typeset .qr-tts__note { margin:0; font-size:13px; color:#777; }
 .md-typeset .qr-tts__chapter { font:inherit; font-size:12px; padding:4px 6px; max-width:230px; border:1px solid #ddd; border-radius:6px; background:#fff; }
 .md-typeset .qr-pages img.is-reading { outline:3px solid var(--cafe-green); outline-offset:2px; }
+
+/* 자료 내려받기 버튼 */
+.md-typeset .qr-download { display:flex; align-items:center; gap:12px; margin:18px 0 26px; padding:14px 16px; background:#fdf5f7; border:1px solid #f1d6de; border-radius:10px; }
+.md-typeset .qr-download p { display:contents; }
+.md-typeset .qr-download a { display:inline-block; padding:8px 18px; border-radius:999px; background:var(--cafe-green); color:#fff !important; font-weight:700; font-size:14px; text-decoration:none; }
+.md-typeset .qr-download a::before { content:"⬇ "; }
+.md-typeset .qr-download span { font-size:13px; color:#777; }
