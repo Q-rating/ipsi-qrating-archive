@@ -276,3 +276,6 @@ body, .md-main { background:#fff; }
 .md-typeset .qr-grades p.qr-years { display:grid; grid-template-columns:repeat(4,1fr); gap:.8rem; }
 .md-typeset .qr-years a[hidden] { display:none; }
 @media screen and (max-width:44.9375em) { .md-typeset .qr-grades p.qr-years { grid-template-columns:repeat(2,1fr); } }
+/* 내려받기 버튼 옆 글 소개(제목) 문장 — 쪽수·크기 표시는 쓰지 않음 (사용자 지시 2026-12-17) */
+.md-typeset .qr-download span.qr-download__title { font-size:15px; color:#333; line-height:1.5; }
+.md-typeset .qr-download a { white-space:nowrap; flex-shrink:0; }

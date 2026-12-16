@@ -49,3 +49,6 @@
 a.qr-fab.qr-fab--list { bottom:4.4rem; background:#fff; color:#c9506d !important; border:1.5px solid #c9506d; }
 a.qr-fab.qr-fab--list:hover { background:#fdf0f3; filter:none; }
 @media print { .qr-fab--list { display:none; } }
+/* 떠 있는 버튼 높이 40% 축소 (사용자 지시 2026-12-17): 약 54px → 33px */
+a.qr-fab { padding:8px 16px; font-size:14px; line-height:1.2; }
+a.qr-fab.qr-fab--list { bottom:calc(1.2rem + 41px); }
