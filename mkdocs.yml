@@ -31,6 +31,16 @@ extra:
   recent_count: 8                        # 홈 '새 자료'에 보일 글 수
   cafe_title: "너만의 별을 찾아서..."           # 배너 큰 제목
   cafe_slogan: "처음부터 2028"            # 배너 로고 옆 문구
+  # 왼쪽 메뉴 이름 옆에 작게 붙는 원래 뜻
+  menu_hint:
+    모든 별 보기: 전체 글
+    별자리 지도: 대입 전형 분석
+    입시 설계도: 전형계획·요강
+    학종 나침반: 학생부종합
+    별빛 서가: 자료실
+    대학 서랍: 대학 자료
+    모의고사 서랍: 평가원·교육청
+    Q의 별 노트: 칼럼
   header_name: "입시Q레이팅"                # 헤더 검색 왼쪽 이름
   # 카페형 화면 왼쪽 '카페정보' 상자
   cafe_manager: "입시Q레이팅"              # 글 작성자·매니저로 보일 이름
@@ -68,26 +78,18 @@ markdown_extensions:
 # 메뉴: 하위 메뉴는 글이 1편 이상 있을 때만 보입니다 (hooks/archive.py)
 nav:
   - 홈: index.md
-  - 학년별 로드맵:
-      - 예비고1·고1: roadmap/grade-1/index.md
-      - 고2: roadmap/grade-2/index.md
-      - 고3: roadmap/grade-3/index.md
-  - 전형 가이드:
-      - 학생부종합: guide/hakjong/index.md
-      - 학생부교과: guide/gyogwa/index.md
-      - 논술·정시: guide/nonsul-jeongsi/index.md
-  - 일정·자료:
-      - 연간 입시 일정표: data/schedule/index.md
-      - 대학별 요강 요약: data/yogang/index.md
-      - 입결 자료: data/ipgyeol/index.md
-  - 원장 칼럼:
-      - 월간 입시 브리핑: column/monthly/index.md
-      - 원장의 전략 노트: column/strategy/index.md
-      - 합격 사례 리포트: column/cases/index.md
+  - 별자리 지도:
+      - 입시 설계도: analysis/plan/index.md
+      - 학종 나침반: analysis/hakjong/index.md
+  - 별빛 서가:
+      - 대학 서랍: library/univ/index.md
+      - 모의고사 서랍: library/mock/index.md
+  - Q의 별 노트: column/index.md
 
 # 글은 메뉴에 직접 넣지 않고, 각 하위 메뉴 페이지의 목록으로 연결됩니다
 not_in_nav: |
   /*/*/*.md
+  /column/*.md
   /about/*.md
   /tags.md
   /all.md

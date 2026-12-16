@@ -5,7 +5,7 @@
 ## 1. 글 1편 올리기 (약 1시간)
 
 1. `templates/` 폴더에서 맞는 템플릿을 엽니다.
-   - `roadmap.md` 학년별 로드맵 · `guide.md` 전형 가이드 · `data.md` 일정·자료 · `column.md` 원장 칼럼
+   - `analysis.md` 별자리 지도(전형 분석) · `library.md` 별빛 서가(원본 자료) · `column.md` Q의 별 노트(칼럼)
 2. 템플릿 내용을 전부 복사합니다 (오른쪽 위 복사 버튼).
 3. 아래 표에서 글을 둘 폴더로 들어가 **Add file → Create new file**을 누릅니다.
 4. 파일 이름을 `날짜-영문제목.md` 형식으로 적습니다. 예: `2027-01-08-jeongsi-gunbyeol.md`
@@ -15,10 +15,12 @@
 
 | 메뉴 | 하위 메뉴 | 폴더 |
 | --- | --- | --- |
-| 학년별 로드맵 | 예비고1·고1 / 고2 / 고3 | `docs/roadmap/grade-1` / `grade-2` / `grade-3` |
-| 전형 가이드 | 학생부종합 / 학생부교과 / 논술·정시 | `docs/guide/hakjong` / `gyogwa` / `nonsul-jeongsi` |
-| 일정·자료 | 연간 입시 일정표 / 대학별 요강 요약 / 입결 자료 | `docs/data/schedule` / `yogang` / `ipgyeol` |
-| 원장 칼럼 | 월간 입시 변화 정리 / 전략 칼럼 / 합격 사례 | `docs/column/monthly` / `strategy` / `cases` |
+| 별자리 지도 (대입 전형 분석) | 입시 설계도 (전형계획·요강) / 학종 나침반 (학생부종합) | `docs/analysis/plan` / `docs/analysis/hakjong` |
+| 별빛 서가 (자료실) | 대학 서랍 (전형계획·요강 원본) / 모의고사 서랍 (평가원·교육청) | `docs/library/univ` / `docs/library/mock` |
+| Q의 별 노트 (칼럼) | 없음 | `docs/column` |
+
+- 학년 버튼(예비고1·고1 / 고2 / 고3)은 따로 폴더가 없고, 글의 태그(`예비고1`·`고1`, `고2`, `고3`)로 모입니다 (`docs/grade/`).
+- 학종 나침반에는 `학종` 태그가 붙은 글도 함께 보입니다.
 
 PDF는 글과 같은 폴더에 **Add file → Upload files**로 올리고, 본문에서 `[요약표 PDF](파일이름.pdf)`처럼 연결합니다.
 
