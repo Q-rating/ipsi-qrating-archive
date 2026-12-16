@@ -40,3 +40,8 @@
 /* 푸터 정책 링크 */
 .qr-footer__policy { margin:.3rem 0; }
 .qr-footer__policy a { margin-right:1rem; }
+
+/* PDF 쪽별 이미지를 한 장처럼 잇기: <div class="qr-pages" markdown> 안에 이미지를 넣는다 */
+.md-typeset .qr-pages { background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.08); margin:1.2rem 0; line-height:0; }
+.md-typeset .qr-pages p { margin:0; }
+.md-typeset .qr-pages img { display:block; width:100%; margin:0; }
