@@ -12,20 +12,25 @@
 7. 하위 메뉴 index.md 에 `corner: 코너명` 이 있으면, 그 폴더 글 맨 위에 코너 이름을 달고
    목록에도 [코너명]을 붙인다 (원장 칼럼 연재 코너용).
 8. 상단 띠에 보여줄 최종 업데이트 날짜(config.extra.updated)를 정한다.
+9. 카페형 화면용 값: 게시판별 글 수·새 글 표시(config.extra.cafe), 게시판 목록 표,
+   글 위의 게시판 이름·작성자 줄, 글 아래 '이 게시판의 다른 글' 표.
+   `listing: {all: true}` 인 페이지(전체글보기)는 모든 글을 보여준다.
 
-글(post)은 docs 아래의 .md 중 index.md, about/, tags.md 를 뺀 모든 파일이다.
+글(post)은 docs 아래의 .md 중 index.md, about/, tags.md, all.md 를 뺀 모든 파일이다.
 글 맨 위 정보(front matter)에서 title, date, tags, summary 를 읽는다.
 """
 
 from __future__ import annotations
 
 import datetime as _dt
+import html
 import logging
 import os
 import posixpath
 import re
 
 from mkdocs.structure.nav import Section
+from mkdocs.utils import get_relative_url
 from mkdocs.utils.meta import get_data
 
 POSTS_MARK = "<!-- posts -->"
@@ -37,6 +42,8 @@ log = logging.getLogger("mkdocs.hooks.archive")
 
 _posts: list[dict] = []
 _index_meta: dict[str, dict] = {}
+_boards: dict[str, dict] = {}  # 하위 메뉴 index.md -> {section, title}
+NEW_DAYS = 7  # 이 기간 안에 올라온 글에 N 표시
 
 
 def _is_post(src: str) -> bool:
@@ -45,7 +52,7 @@ def _is_post(src: str) -> bool:
         src.endswith(".md")
         and name != "index.md"
         and not src.startswith("about/")
-        and src != "tags.md"
+        and src not in ("tags.md", "all.md")
     )
 
 
@@ -115,6 +122,8 @@ def _listing(meta: dict) -> dict | None:
 
 
 def _posts_for(listing: dict) -> list[dict]:
+    if listing.get("all"):
+        return list(_posts)
     folder = str(listing.get("folder", "")).strip("/")
     tag = listing.get("tag")
     tags = [str(t) for t in (tag if isinstance(tag, list) else [tag] if tag else [])]
@@ -163,6 +172,26 @@ def on_nav(nav, config, files):
                 visible.add(i.file.src_uri)
 
     walk(nav.items)
+    _boards.clear()
+    counts, new = {}, {}
+    for sec in nav.items:
+        if not isinstance(sec, Section):
+            continue
+        for c in sec.children:
+            if getattr(c, "file", None) is None:
+                continue
+            src = c.file.src_uri
+            _boards[src] = {"section": sec.title, "title": c.title}
+            listing = _listing(_index_meta.get(src) or {})
+            posts = _posts_for(listing) if listing else []
+            counts[src] = len(posts)
+            new[src] = any(_is_new(p) for p in posts)
+    config.extra["cafe"] = {
+        "total": len(_posts),
+        "counts": counts,
+        "new": new,
+        "any_new": any(_is_new(p) for p in _posts),
+    }
     pages = [p for p in nav.pages if p.file.src_uri in visible]
     for i, p in enumerate(pages):
         p.previous_page = pages[i - 1] if i > 0 else None
@@ -171,22 +200,111 @@ def on_nav(nav, config, files):
     return nav
 
 
-def _render(posts: list[dict], here: str, empty: str) -> str:
+def _is_new(p: dict) -> bool:
+    try:
+        d = _dt.date.fromisoformat(p["date"])
+    except ValueError:
+        return False
+    today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).date()
+    return (today - d).days < NEW_DAYS
+
+
+def _dot(date: str) -> str:
+    return date.replace("-", ".") + "." if date else ""
+
+
+def _href(src: str, page, files) -> str:
+    f = files.get_file_from_path(src)
+    if f is None:
+        return src
+    return get_relative_url(f.url, page.url) or "./"
+
+
+def _render(posts: list[dict], page, files, config, empty: str, current: str = "") -> str:
+    """네이버 카페 게시판처럼 번호 · 제목 · 작성자 · 작성일 표를 만든다."""
     if not posts:
         return f'<p class="qr-empty">{empty}</p>'
-    base = posixpath.dirname(here)
-    lines = []
+    writer = html.escape(str(config.extra.get("cafe_manager", "입시Q레이팅")))
+    rows = []
+    order = {q["src"]: len(_posts) - k for k, q in enumerate(_posts)}  # 카페처럼 사이트 전체 글 번호
     for p in posts:
-        rel = posixpath.relpath(p["src"], base or ".")
-        info = " · ".join([x for x in [p["date"], " · ".join(p["tags"])] if x])
-        label = f"[{p['corner']}] " if p.get("corner") else ""
-        line = f"- {label}[{p['title']}]({rel})"
-        if info:
-            line += f' <span class="qr-meta">{info}</span>'
-        if p["summary"]:
-            line += f"  \n  {p['summary']}"
-        lines.append(line)
-    return "\n".join(lines)
+        head = p.get("corner") or (p["tags"][0] if p["tags"] else "")
+        head_html = f'<span class="cafe-board__head">[{html.escape(head)}]</span> ' if head else ""
+        new_html = ' <span class="cafe-new" title="새 글">N</span>' if _is_new(p) else ""
+        summary = (
+            f'<span class="cafe-board__summary">{html.escape(p["summary"])}</span>'
+            if p["summary"] else ""
+        )
+        cls = ' class="is-current"' if p["src"] == current else ""
+        rows.append(
+            f'<tr{cls}><td class="cafe-board__no">{order.get(p["src"], "")}</td>'
+            f'<td class="cafe-board__subj">{head_html}'
+            f'<a href="{_href(p["src"], page, files)}">{html.escape(p["title"])}</a>{new_html}{summary}</td>'
+            f'<td class="cafe-board__writer">{writer}</td>'
+            f'<td class="cafe-board__date">{_dot(p["date"])}</td></tr>'
+        )
+    return (
+        '\n<table class="cafe-board">'
+        '<colgroup><col class="c-no"><col><col class="c-writer"><col class="c-date"></colgroup>'
+        '<thead><tr><th class="cafe-board__no">번호</th><th>제목</th>'
+        '<th class="cafe-board__writer">작성자</th><th class="cafe-board__date">작성일</th></tr></thead>'
+        "<tbody>" + "".join(rows) + "</tbody></table>\n"
+    )
+
+
+def _board_of(src: str) -> str | None:
+    folder = posixpath.dirname(src)
+    while folder:
+        idx = folder + "/index.md"
+        if idx in _index_meta:
+            return idx
+        folder = posixpath.dirname(folder)
+    return None
+
+
+def _article(markdown: str, page, files, config) -> str:
+    """글 위에 게시판 이름과 작성자 줄, 글 아래에 같은 게시판의 다른 글을 붙인다."""
+    src = page.file.src_uri
+    me = next((p for p in _posts if p["src"] == src), None)
+    board = _board_of(src)
+    info = _boards.get(board or "")
+    board_title = (info or {}).get("title") or (_index_meta.get(board or "") or {}).get("title", "")
+    crumb = ""
+    if board:
+        sec = (info or {}).get("section")
+        label = f"{html.escape(sec)} › {html.escape(str(board_title))}" if sec else html.escape(str(board_title))
+        crumb = f'<p class="cafe-article__board"><a href="{_href(board, page, files)}">{label} ›</a></p>\n\n'
+    writer = html.escape(str(config.extra.get("cafe_manager", "입시Q레이팅")))
+    date = _dot(me["date"]) if me else ""
+    meta = (
+        '\n\n<div class="cafe-article__meta"><span class="cafe-avatar" aria-hidden="true">Q</span>'
+        f'<div><p class="cafe-article__writer"><strong>{writer}</strong> <span class="cafe-badge">매니저</span></p>'
+        f'<p class="cafe-article__date">{date}</p></div></div>\n\n'
+    )
+    lines = markdown.split("\n")
+    for i, line in enumerate(lines):
+        if line.startswith("# "):
+            lines.insert(i + 1, meta)
+            break
+    else:
+        lines.insert(0, meta)
+    markdown = crumb + "\n".join(lines)
+    if board:
+        listing = _listing(_index_meta.get(board) or {}) or {"folder": posixpath.dirname(board)}
+        others = _posts_for(listing)
+        if me in others:
+            k = others.index(me)
+            lo = max(0, min(k - 2, len(others) - 5))
+            others = others[lo:lo + 5]
+        else:
+            others = others[:5]
+        markdown += (
+            f'\n\n<div class="cafe-related"><p class="cafe-related__title">'
+            f'<strong>{html.escape(str(board_title))}</strong> 게시판 글</p>'
+            + _render(others, page, files, config, "", current=src)
+            + f'<p class="cafe-related__more"><a class="cafe-btn" href="{_href(board, page, files)}">목록</a></p></div>\n'
+        )
+    return markdown
 
 
 def _featured(here: str) -> str:
@@ -210,14 +328,21 @@ def _featured(here: str) -> str:
 
 def _latest(folder: str, n: int, here: str) -> str:
     folder = folder.strip("/")
-    picked = [p for p in _posts if p["folder"] == folder or p["folder"].startswith(folder + "/")][:n]
+    # 그 폴더의 글 + 그 아래 게시판들이 태그로 모아 보여주는 글 (왼쪽 메뉴 글 수와 맞춘다)
+    srcs = {p["src"] for p in _posts if p["folder"] == folder or p["folder"].startswith(folder + "/")}
+    for idx, meta in _index_meta.items():
+        listing = _listing(meta or {})
+        if listing and idx.startswith(folder + "/"):
+            srcs.update(p["src"] for p in _posts_for(listing))
+    picked = [p for p in _posts if p["src"] in srcs][:n]
     if not picked:
         return '<p class="qr-empty">곧 첫 자료가 올라옵니다.</p>'
     base = posixpath.dirname(here) or "."
     lines = []
     for p in picked:
         rel = posixpath.relpath(p["src"], base)
-        lines.append(f"- [{p['title']}]({rel}) <span class=\"qr-meta\">{p['date']}</span>")
+        new = ' <span class="cafe-new">N</span>' if _is_new(p) else ""
+        lines.append(f"- [{p['title']}]({rel}){new} <span class=\"qr-meta\">{_dot(p['date'])}</span>")
     return "\n".join(lines)
 
 
@@ -227,18 +352,17 @@ def on_page_markdown(markdown, page, config, files):
     if POSTS_MARK in markdown:
         listing = _listing(page.meta) or {"folder": posixpath.dirname(src)}
         markdown = markdown.replace(
-            POSTS_MARK, _render(_posts_for(listing), src, "아직 올라온 자료가 없습니다.")
+            POSTS_MARK,
+            _render(_posts_for(listing), page, files, config, "아직 올라온 자료가 없습니다."),
         )
     if FEATURED_MARK in markdown:
         markdown = markdown.replace(FEATURED_MARK, _featured(src))
     markdown = LATEST_RE.sub(lambda m: _latest(m.group(1), int(m.group(2)), src), markdown)
     if _is_post(src):
-        corner = _corner_of(posixpath.dirname(src))
-        if corner:
-            markdown = f'<p class="qr-corner">{corner} · 원장 칼럼 연재</p>\n\n' + markdown
+        markdown = _article(markdown, page, files, config)
     if RECENT_MARK in markdown:
         n = int(config.extra.get("recent_count", 8))
         markdown = markdown.replace(
-            RECENT_MARK, _render(_posts[:n], src, "곧 첫 자료가 올라옵니다.")
+            RECENT_MARK, _render(_posts[:n], page, files, config, "곧 첫 자료가 올라옵니다.")
         )
     return markdown

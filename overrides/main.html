@@ -1,5 +1,13 @@
 {% extends "base.html" %}
 
+{#
+  네이버 카페형 프레임
+  - 상단: 카페 배너 (모든 페이지)
+  - 왼쪽: 카페 정보 상자 + 상담 버튼 + 게시판 메뉴 (글 수, 새 글 N 표시)
+  - 가운데: 게시판 목록 표 / 글 본문
+  모바일에서는 카페 정보가 접히고 게시판 메뉴가 가로로 밀어 보는 줄이 됩니다.
+#}
+
 {# 상단 고정 띠: 모든 페이지 #}
 {% block announce %}
   <div class="qr-topbar">
@@ -9,6 +17,94 @@
     </a>
     <a class="qr-topbar__about" href="{{ base_url }}/about/director/">자료실 소개</a>
   </div>
+{% endblock %}
+
+{# 카페 배너 #}
+{% block hero %}
+  <div class="cafe-banner">
+    <a class="cafe-banner__inner" href="{{ nav.homepage.url | url }}">
+      <span class="cafe-banner__eyebrow">{{ config.extra.cafe_region }} · 입시 컨설팅 자료실</span>
+      <span class="cafe-banner__title">{{ config.site_name }}</span>
+      <span class="cafe-banner__lead">학년별 로드맵 · 전형 가이드 · 입시 일정 · 원장 칼럼</span>
+    </a>
+  </div>
+{% endblock %}
+
+{# 위쪽 탭 메뉴 대신 왼쪽 게시판 메뉴를 씁니다 #}
+{% block tabs %}{% endblock %}
+
+{% block site_nav %}
+  {% set cafe = config.extra.cafe or {} %}
+  {% set counts = cafe.counts or {} %}
+  {% set news = cafe.new or {} %}
+  {% set here_board = "" %}
+  {% if page and page.file %}
+    {% set src = page.file.src_uri %}
+    {% if src.endswith("/index.md") %}
+      {% set here_board = src %}
+    {% elif "/" in src %}
+      {% set here_board = src.rsplit("/", 1)[0] ~ "/index.md" %}
+    {% endif %}
+  {% endif %}
+  <aside class="cafe-side" aria-label="카페 메뉴">
+    <section class="cafe-info">
+      <p class="cafe-info__tab">카페정보</p>
+      <div class="cafe-info__manager">
+        <span class="cafe-avatar" aria-hidden="true">Q</span>
+        <div>
+          <p><strong>{{ config.extra.cafe_manager }}</strong> <span class="cafe-badge">매니저</span></p>
+          <p class="cafe-info__since">since {{ config.extra.cafe_since }}</p>
+        </div>
+      </div>
+      <ul class="cafe-info__stat">
+        <li><span>지역</span> {{ config.extra.cafe_region }}</li>
+        <li><span>자료</span> {{ cafe.total or 0 }}편</li>
+        <li><span>업데이트</span> {{ config.extra.updated }}</li>
+      </ul>
+      <a class="cafe-btn cafe-btn--primary" href="{{ config.extra.consult_url }}" target="_blank" rel="noopener">1:1 상담 신청</a>
+      {% if config.extra.band_url %}
+        <a class="cafe-btn" href="{{ config.extra.band_url }}" target="_blank" rel="noopener">네이버 밴드 함께하기</a>
+      {% endif %}
+    </section>
+
+    <nav class="cafe-menu">
+      <ul class="cafe-menu__top">
+        <li class="{% if page and page.is_homepage %}is-on{% endif %}"><a href="{{ nav.homepage.url | url }}">카페 홈</a></li>
+        <li class="{% if page and page.file and page.file.src_uri == 'all.md' %}is-on{% endif %}">
+          <a href="{{ base_url }}/all/">전체글보기</a>
+          {% if cafe.any_new %}<span class="cafe-new">N</span>{% endif %}
+          <em>{{ cafe.total or 0 }}</em>
+        </li>
+      </ul>
+      {% for item in nav %}
+        {% if item.children %}
+          <div class="cafe-menu__group">
+            <p class="cafe-menu__title">{{ item.title }}</p>
+            <ul>
+              {% for c in item.children %}
+                {% if c.file %}
+                  {% set csrc = c.file.src_uri %}
+                  <li class="{% if csrc == here_board %}is-on{% endif %}">
+                    <a href="{{ c.url | url }}">{{ c.title }}</a>
+                    {% if news[csrc] %}<span class="cafe-new">N</span>{% endif %}
+                    <em>{{ counts[csrc] or 0 }}</em>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      {% endfor %}
+      <div class="cafe-menu__group">
+        <p class="cafe-menu__title">모아보기</p>
+        <ul>
+          <li class="{% if page and page.file and page.file.src_uri == 'tags.md' %}is-on{% endif %}"><a href="{{ base_url }}/tags/">태그로 찾기</a></li>
+          <li><a href="{{ base_url }}/about/director/">원장 소개</a></li>
+          <li><a href="{{ base_url }}/about/program/">컨설팅 프로그램</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
 {% endblock %}
 
 {# 본문 아래 상담 안내 + 화면 오른쪽 아래 떠 있는 버튼 #}

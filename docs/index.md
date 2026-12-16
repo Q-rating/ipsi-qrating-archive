@@ -1,15 +1,15 @@
 ---
 title: 홈
 hide:
-  - navigation
   - toc
 ---
 
-<div class="qr-hero" markdown>
-<p class="qr-hero__eyebrow">입시Q레이팅 입시자료실</p>
-<h1 class="qr-hero__title">우리 아이 입시,<br>지금 무엇을 해야 할까요?</h1>
-<p class="qr-hero__lead">학년별 로드맵부터 전형 가이드, 입시 일정까지. 매주 정리해서 무료로 공개합니다.</p>
-[1:1 상담 신청](%%CONSULT_URL%%){ .md-button .md-button--primary } [태그로 자료 찾기](tags.md){ .md-button .qr-hero__ghost }
+# 입시Q레이팅 입시자료실 홈 { .cafe-sr }
+
+<div class="cafe-notice" markdown>
+<p class="cafe-notice__row"><span class="cafe-label">공지</span> <a href="about/director/">입시Q레이팅 입시자료실을 소개합니다</a></p>
+<p class="cafe-notice__row"><span class="cafe-label">공지</span> <a href="%%CONSULT_URL%%" target="_blank" rel="noopener">우리 아이 맞춤 1:1 상담 신청 안내</a></p>
+<p class="cafe-notice__row"><span class="cafe-label">공지</span> <a href="about/copyright/">자료 이용과 저작권 안내</a></p>
 </div>
 
 <div class="qr-grades" markdown>
@@ -19,30 +19,41 @@ hide:
 
 <!-- featured -->
 
-<div class="grid cards qr-cards" markdown>
+<div class="cafe-section" markdown>
+<p class="cafe-section__head"><strong>전체글</strong> <a href="all/">더보기 ›</a></p>
 
--   :material-map-marker-path:{ .lg } **[학년별 로드맵](roadmap/grade-1/index.md)**
+<!-- recent -->
 
-    지금 무엇을 해야 하는지, 학년별로 정리했습니다.
+</div>
 
-    <!-- latest:roadmap:3 -->
+<div class="cafe-minis" markdown>
 
--   :material-compass-outline:{ .lg } **[전형 가이드](guide/hakjong/index.md)**
+<div class="cafe-mini" markdown>
+<p class="cafe-mini__head"><a href="roadmap/grade-1/">학년별 로드맵</a> <a class="cafe-mini__more" href="roadmap/grade-1/">더보기 ›</a></p>
 
-    학종·교과·논술·정시, 우리 아이에게 맞는 전형을 찾아보세요.
+<!-- latest:roadmap:5 -->
 
-    <!-- latest:guide:3 -->
+</div>
 
--   :material-calendar-month-outline:{ .lg } **[일정·자료](data/schedule/index.md)**
+<div class="cafe-mini" markdown>
+<p class="cafe-mini__head"><a href="guide/hakjong/">전형 가이드</a> <a class="cafe-mini__more" href="guide/hakjong/">더보기 ›</a></p>
 
-    연간 입시 일정표와 대학별 요강 요약, 입결 자료입니다.
+<!-- latest:guide:5 -->
 
-    <!-- latest:data:3 -->
+</div>
 
--   :material-pen:{ .lg } **[원장 칼럼](column/monthly/index.md)**
+<div class="cafe-mini" markdown>
+<p class="cafe-mini__head"><a href="data/schedule/">일정·자료</a> <a class="cafe-mini__more" href="data/schedule/">더보기 ›</a></p>
 
-    월간 입시 브리핑과 원장의 전략 노트를 연재합니다.
+<!-- latest:data:5 -->
 
-    <!-- latest:column:3 -->
+</div>
+
+<div class="cafe-mini" markdown>
+<p class="cafe-mini__head"><a href="column/monthly/">원장 칼럼</a> <a class="cafe-mini__more" href="column/monthly/">더보기 ›</a></p>
+
+<!-- latest:column:5 -->
+
+</div>
 
 </div>
