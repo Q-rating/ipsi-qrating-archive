@@ -281,3 +281,17 @@ body, .md-main { background:#fff; }
 .md-typeset .qr-download a { white-space:nowrap; flex-shrink:0; }
 /* 휴대폰에서 화면이 옆으로 넓어지며 작게 보이던 문제 방지 (왼쪽 메뉴 띠의 좌우 꽉 채움 여백) */
 @media screen and (max-width:76.1875em) { body { overflow-x:clip; } }
+/* 휴대폰·앱: 메인 메뉴 6개를 가로로 밀지 않고 3칸 × 2줄로 한눈에 (사용자 지시 2026-12-17)
+   카페 홈은 위 로고로, 태그로 찾기·컨설팅 프로그램은 아래쪽 링크로 대신한다 */
+@media screen and (max-width:59.9375em) {
+  .cafe-side { position:static; margin:0 .8rem 6px; }
+  .cafe-menu__single li a { font-weight:500; }
+  .cafe-menu { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; overflow:visible; white-space:normal; padding:12px 0; }
+  .cafe-menu__top li:first-child, .cafe-menu > .cafe-menu__group:last-child { display:none; }
+  .cafe-menu li { min-width:0; padding:8px 4px !important; border:1px solid var(--cafe-line); border-radius:10px; background:#fff;
+    grid-template-columns:auto auto 1fr; grid-auto-flow:row; justify-content:center; text-align:center; }
+  .cafe-menu li > a { font-size:13px; white-space:nowrap; }
+  .cafe-menu li .cafe-hint { text-align:center; overflow:hidden; text-overflow:ellipsis; }
+  .cafe-menu li em { margin-left:0; font-size:11px; justify-self:start; }
+  .cafe-menu li.is-on { border-color:var(--cafe-green-text); background:#fdf0f3; }
+}
