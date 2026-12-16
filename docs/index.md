@@ -20,7 +20,7 @@ hide:
 <!-- featured -->
 
 <div class="cafe-section" markdown>
-<p class="cafe-section__head"><strong>새로 뜬 별</strong> <a href="all/">모든 별 보기 ›</a></p>
+<p class="cafe-section__head"><span><strong>새로 뜬 별</strong><small class="cafe-hint">새 글</small></span> <a href="all/">모든 별 보기<small class="cafe-hint">전체 글</small> ›</a></p>
 
 <!-- recent -->
 
@@ -29,21 +29,21 @@ hide:
 <div class="cafe-minis cafe-minis--3" markdown>
 
 <div class="cafe-mini" markdown>
-<p class="cafe-mini__head"><a href="analysis/plan/">별자리 지도</a> <a class="cafe-mini__more" href="analysis/plan/">더보기 ›</a></p>
+<p class="cafe-mini__head"><span><a href="analysis/plan/">별자리 지도</a><small class="cafe-hint">대입 전형 분석</small></span> <a class="cafe-mini__more" href="analysis/plan/">더보기 ›</a></p>
 
 <!-- latest:analysis:5 -->
 
 </div>
 
 <div class="cafe-mini" markdown>
-<p class="cafe-mini__head"><a href="library/univ/">별빛 서가</a> <a class="cafe-mini__more" href="library/univ/">더보기 ›</a></p>
+<p class="cafe-mini__head"><span><a href="library/univ/">별빛 서가</a><small class="cafe-hint">자료실</small></span> <a class="cafe-mini__more" href="library/univ/">더보기 ›</a></p>
 
 <!-- latest:library:5 -->
 
 </div>
 
 <div class="cafe-mini" markdown>
-<p class="cafe-mini__head"><a href="column/">Q의 별 노트</a> <a class="cafe-mini__more" href="column/">더보기 ›</a></p>
+<p class="cafe-mini__head"><span><a href="column/">Q의 별 노트</a><small class="cafe-hint">칼럼</small></span> <a class="cafe-mini__more" href="column/">더보기 ›</a></p>
 
 <!-- latest:column:5 -->
 

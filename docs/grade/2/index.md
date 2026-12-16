@@ -1,7 +1,7 @@
 ---
 title: 고2
 listing:
-  tag: 고2
+  tag: [고2, 공통]
 ---
 
 # 고2
