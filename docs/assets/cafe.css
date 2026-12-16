@@ -196,7 +196,7 @@ body, .md-main { background:#fff; }
 .cafe-avatar { font-size:0 !important; background:#fff url("favicon.svg") center / 68% no-repeat; border:1px solid var(--cafe-line); }
 /* 헤더: 로고 + 짧은 이름 + 검색 */
 .md-header__title { visibility:visible; }
-.qr-header__name { color:#1a1a12 !important; font-weight:700; font-size:.85rem; position:relative; left:-23px; }
+.qr-header__name { color:#1a1a12 !important; font-weight:700; font-size:.85rem; position:relative; left:-23px; top:5px; }
 /* 배너 로고 옆 문구 (Q 마크 오른쪽) */
 .cafe-banner__mark { position:relative; display:block; }
 .cafe-banner__logo:has(.cafe-banner__slogan) { padding-right:86px; }
