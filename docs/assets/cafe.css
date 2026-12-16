@@ -247,3 +247,5 @@ body, .md-main { background:#fff; }
 .md-typeset .qr-tts__now { flex-basis:100%; margin:2px 0 0; font-size:13px; color:#555; line-height:1.5; }
 .md-typeset .qr-tts__now:empty { display:none; }
 .md-typeset .qr-tts__note { margin:0; font-size:13px; color:#777; }
+.md-typeset .qr-tts__chapter { font:inherit; font-size:12px; padding:4px 6px; max-width:230px; border:1px solid #ddd; border-radius:6px; background:#fff; }
+.md-typeset .qr-pages img.is-reading { outline:3px solid var(--cafe-green); outline-offset:2px; }

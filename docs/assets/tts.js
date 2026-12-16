@@ -16,11 +16,17 @@
   var now = box.querySelector(".qr-tts__now");
   var parts = null, idx = 0, state = "idle"; // idle | playing | paused
 
+  var chapters = []; // [{title, start, page}]  원고의 [3쪽] 제목 줄
   function split(text) {
     var out = [];
     text.split(/\n+/).forEach(function (line) {
       line = line.trim();
       if (!line) return;
+      var m = line.match(/^\[(\d+)쪽\]\s*(.*)$/);
+      if (m) {
+        chapters.push({ page: +m[1], title: m[1] + "쪽 " + m[2], start: out.length });
+        return;
+      }
       // 크롬은 긴 문장을 중간에 끊으므로 문장 단위로 나눈다
       (line.match(/[^.!?。]+[.!?。]?/g) || [line]).forEach(function (s) {
         s = s.trim();
@@ -43,8 +49,45 @@
     var src = box.getAttribute("data-src");
     if (!src) return Promise.resolve(parts = fromBody());
     return fetch(src).then(function (r) { return r.text(); })
-      .then(function (t) { return (parts = split(t)); })
+      .then(function (t) { parts = split(t); buildChapters(); return parts; })
       .catch(function () { return (parts = fromBody()); });
+  }
+  var pick = null;
+  function buildChapters() {
+    if (!chapters.length || pick) return;
+    pick = document.createElement("select");
+    pick.className = "qr-tts__chapter";
+    pick.setAttribute("aria-label", "들을 쪽 고르기");
+    chapters.forEach(function (c, i) {
+      var o = document.createElement("option");
+      o.value = i; o.textContent = c.title;
+      pick.appendChild(o);
+    });
+    box.insertBefore(pick, box.querySelector(".qr-tts__rate"));
+    pick.addEventListener("change", function () {
+      idx = chapters[+pick.value].start;
+      var img = pageImg(chapters[+pick.value].page);
+      if (img) img.scrollIntoView({ behavior: "smooth", block: "start" });
+      state = "playing"; play.textContent = "❚❚ 일시정지"; stop.disabled = false; box.classList.add("is-playing");
+      synth.cancel(); speak();
+    });
+  }
+  function pageImg(n) {
+    var imgs = document.querySelectorAll(".qr-pages img");
+    return imgs[n - 1] || null;
+  }
+  function chapterAt(i) {
+    var c = -1;
+    chapters.forEach(function (ch, k) { if (ch.start <= i) c = k; });
+    return c;
+  }
+  function mark() { // 지금 읽는 쪽의 이미지에 테두리
+    document.querySelectorAll(".qr-pages img.is-reading").forEach(function (el) { el.classList.remove("is-reading"); });
+    var c = chapterAt(idx);
+    if (c < 0 || state === "idle") return;
+    if (pick) pick.value = c;
+    var img = pageImg(chapters[c].page);
+    if (img) img.classList.add("is-reading");
   }
   function voice() {
     var vs = synth.getVoices().filter(function (v) { return /^ko/i.test(v.lang); });
@@ -61,6 +104,7 @@
     u.onend = function () { if (state === "playing") { idx++; speak(); } };
     u.onerror = function (e) { if (e.error !== "interrupted" && e.error !== "canceled") reset(); };
     now.textContent = parts[idx];
+    mark();
     synth.speak(u);
   }
   function reset() {
@@ -68,6 +112,7 @@
     state = "idle"; idx = 0;
     play.textContent = "🔊 듣기"; stop.disabled = true; now.textContent = "";
     box.classList.remove("is-playing");
+    mark();
   }
   play.addEventListener("click", function () {
     if (state === "playing") { // 일시정지
@@ -80,6 +125,7 @@
     });
   });
   stop.addEventListener("click", reset);
+  if (box.getAttribute("data-src")) load();
   rate.addEventListener("change", function () {
     if (state === "playing") { synth.cancel(); speak(); } // 지금 문장부터 새 속도로
   });
