@@ -14,7 +14,7 @@
 8. 상단 띠에 보여줄 최종 업데이트 날짜(config.extra.updated)를 정한다.
 9. 카페형 화면용 값: 게시판별 글 수·새 글 표시(config.extra.cafe), 게시판 목록 표,
    글 위의 게시판 이름·작성자 줄, 글 아래 '이 게시판의 다른 글' 표.
-   `listing: {all: true}` 인 페이지(전체글보기)는 모든 글을 보여준다.
+   `listing: {all: true}` 인 페이지(모든 별 보기)는 모든 글을 보여준다.
 
 글(post)은 docs 아래의 .md 중 index.md, about/, tags.md, all.md 를 뺀 모든 파일이다.
 글 맨 위 정보(front matter)에서 title, date, tags, summary 를 읽는다.
@@ -176,6 +176,15 @@ def on_nav(nav, config, files):
     counts, new = {}, {}
     for sec in nav.items:
         if not isinstance(sec, Section):
+            # 하위 메뉴 없이 바로 게시판인 상단 메뉴 (예: Q의 별 노트)
+            f = getattr(sec, "file", None)
+            if f is not None and f.src_uri != "index.md":
+                src = f.src_uri
+                _boards[src] = {"section": None, "title": sec.title}
+                listing = _listing(_index_meta.get(src) or {})
+                posts = _posts_for(listing) if listing else []
+                counts[src] = len(posts)
+                new[src] = any(_is_new(p) for p in posts)
             continue
         for c in sec.children:
             if getattr(c, "file", None) is None:

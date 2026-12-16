@@ -68,26 +68,18 @@ markdown_extensions:
 # 메뉴: 하위 메뉴는 글이 1편 이상 있을 때만 보입니다 (hooks/archive.py)
 nav:
   - 홈: index.md
-  - 학년별 로드맵:
-      - 예비고1·고1: roadmap/grade-1/index.md
-      - 고2: roadmap/grade-2/index.md
-      - 고3: roadmap/grade-3/index.md
-  - 전형 가이드:
-      - 학생부종합: guide/hakjong/index.md
-      - 학생부교과: guide/gyogwa/index.md
-      - 논술·정시: guide/nonsul-jeongsi/index.md
-  - 일정·자료:
-      - 연간 입시 일정표: data/schedule/index.md
-      - 대학별 요강 요약: data/yogang/index.md
-      - 입결 자료: data/ipgyeol/index.md
-  - 원장 칼럼:
-      - 월간 입시 브리핑: column/monthly/index.md
-      - 원장의 전략 노트: column/strategy/index.md
-      - 합격 사례 리포트: column/cases/index.md
+  - 별자리 지도:
+      - 입시 설계도: analysis/plan/index.md
+      - 학종 나침반: analysis/hakjong/index.md
+  - 별빛 서가:
+      - 대학 서랍: library/univ/index.md
+      - 모의고사 서랍: library/mock/index.md
+  - Q의 별 노트: column/index.md
 
 # 글은 메뉴에 직접 넣지 않고, 각 하위 메뉴 페이지의 목록으로 연결됩니다
 not_in_nav: |
   /*/*/*.md
+  /column/*.md
   /about/*.md
   /tags.md
   /all.md

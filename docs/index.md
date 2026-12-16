@@ -14,43 +14,36 @@ hide:
 
 <div class="qr-grades" markdown>
 <span class="qr-grades__label">학년별로 바로 보기</span>
-[예비고1·고1](roadmap/grade-1/index.md){ .qr-pill } [고2](roadmap/grade-2/index.md){ .qr-pill } [고3](roadmap/grade-3/index.md){ .qr-pill }
+[예비고1·고1](grade/1/index.md){ .qr-pill } [고2](grade/2/index.md){ .qr-pill } [고3](grade/3/index.md){ .qr-pill }
 </div>
 
 <!-- featured -->
 
 <div class="cafe-section" markdown>
-<p class="cafe-section__head"><strong>전체글</strong> <a href="all/">더보기 ›</a></p>
+<p class="cafe-section__head"><strong>새로 뜬 별</strong> <a href="all/">모든 별 보기 ›</a></p>
 
 <!-- recent -->
 
 </div>
 
-<div class="cafe-minis" markdown>
+<div class="cafe-minis cafe-minis--3" markdown>
 
 <div class="cafe-mini" markdown>
-<p class="cafe-mini__head"><a href="roadmap/grade-1/">학년별 로드맵</a> <a class="cafe-mini__more" href="roadmap/grade-1/">더보기 ›</a></p>
+<p class="cafe-mini__head"><a href="analysis/plan/">별자리 지도</a> <a class="cafe-mini__more" href="analysis/plan/">더보기 ›</a></p>
 
-<!-- latest:roadmap:5 -->
+<!-- latest:analysis:5 -->
 
 </div>
 
 <div class="cafe-mini" markdown>
-<p class="cafe-mini__head"><a href="guide/hakjong/">전형 가이드</a> <a class="cafe-mini__more" href="guide/hakjong/">더보기 ›</a></p>
+<p class="cafe-mini__head"><a href="library/univ/">별빛 서가</a> <a class="cafe-mini__more" href="library/univ/">더보기 ›</a></p>
 
-<!-- latest:guide:5 -->
-
-</div>
-
-<div class="cafe-mini" markdown>
-<p class="cafe-mini__head"><a href="data/schedule/">일정·자료</a> <a class="cafe-mini__more" href="data/schedule/">더보기 ›</a></p>
-
-<!-- latest:data:5 -->
+<!-- latest:library:5 -->
 
 </div>
 
 <div class="cafe-mini" markdown>
-<p class="cafe-mini__head"><a href="column/monthly/">원장 칼럼</a> <a class="cafe-mini__more" href="column/monthly/">더보기 ›</a></p>
+<p class="cafe-mini__head"><a href="column/">Q의 별 노트</a> <a class="cafe-mini__more" href="column/">더보기 ›</a></p>
 
 <!-- latest:column:5 -->
 

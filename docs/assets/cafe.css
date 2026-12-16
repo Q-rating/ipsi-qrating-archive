@@ -211,3 +211,9 @@ body, .md-main { background:#fff; }
 /* 상단 띠: 업데이트 날짜만 */
 .qr-topbar { justify-content:flex-end; }
 @media screen and (max-width:44.9375em) { .qr-topbar__date { display:inline !important; } }
+/* 하위 메뉴 없는 상단 메뉴 (Q의 별 노트) */
+.cafe-menu__single { padding:6px 0 !important; border-bottom:1px solid var(--cafe-line); }
+.cafe-menu__single li a { font-weight:700; }
+/* 홈 미니 목록 3칸 */
+@media screen and (min-width:60em) { .md-typeset .cafe-minis--3 { grid-template-columns:repeat(3, minmax(0,1fr)); gap:24px; } }
+@media screen and (max-width:59.9375em) { .cafe-menu__single { display:contents; } }
