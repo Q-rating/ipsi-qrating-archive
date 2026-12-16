@@ -1,0 +1,16 @@
+{
+  "name": "입시Q레이팅 입시자료실",
+  "short_name": "입시Q레이팅",
+  "description": "대학의 시선을 담은 입시 자료실",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8eba9",
+  "theme_color": "#c9506d",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
