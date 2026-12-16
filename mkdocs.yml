@@ -8,8 +8,6 @@ theme:
   language: ko
   custom_dir: overrides
   features:
-    - navigation.tabs
-    - navigation.sections
     - navigation.top
     - search.suggest
     - search.highlight
@@ -29,6 +27,10 @@ extra:
   band_url: "https://www.band.us/band/96022700/post"   # 네이버 밴드
   blog_url: ""                           # 네이버 블로그 주소
   recent_count: 8                        # 홈 '새 자료'에 보일 글 수
+  # 카페형 화면 왼쪽 '카페정보' 상자
+  cafe_manager: "입시Q레이팅"              # 글 작성자·매니저로 보일 이름
+  cafe_since: "2022.12"                    # 개설 시기
+  cafe_region: "경기 화성"                 # 지역
 
 hooks:
   - hooks/archive.py
@@ -42,6 +44,7 @@ plugins:
 extra_css:
   - assets/extra.css
   - assets/theme.css
+  - assets/cafe.css
 
 markdown_extensions:
   - attr_list
@@ -82,3 +85,4 @@ not_in_nav: |
   /*/*/*.md
   /about/*.md
   /tags.md
+  /all.md
