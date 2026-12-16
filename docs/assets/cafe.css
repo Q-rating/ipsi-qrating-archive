@@ -203,7 +203,8 @@ body, .md-main { background:#fff; }
 .cafe-banner__slogan { position:absolute; left:52%; top:30%; white-space:nowrap;
   font-size:13px; font-weight:700; color:#b03e5b; letter-spacing:-.02em; line-height:1; }
 @media screen and (max-width:59.9375em) {
-  .cafe-banner__logo:has(.cafe-banner__slogan) { padding-right:62px; }
+  .cafe-banner__logo:has(.cafe-banner__slogan) { padding-right:44px; }
+  .cafe-banner__title { font-size:19px !important; }
   .cafe-banner__slogan { font-size:10px; top:28%; }
 }
 @media screen and (max-width:76.2344em) { .md-header__button.md-logo { display:inline-block; } }
