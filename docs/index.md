@@ -13,8 +13,8 @@ hide:
 </div>
 
 <div class="qr-grades" markdown>
-<span class="qr-grades__label">학년별로 바로 보기</span>
-[예비고1·고1](grade/1/index.md){ .qr-pill } [고2](grade/2/index.md){ .qr-pill } [고3](grade/3/index.md){ .qr-pill }
+<span class="qr-grades__label">학년도별로 바로 보기</span>
+[2027학년도 <small>현 고3</small>](year/2027/index.md){ .qr-pill } [2028학년도 <small>현 고2</small>](year/2028/index.md){ .qr-pill } [2029학년도 <small>현 고1</small>](year/2029/index.md){ .qr-pill } [2030학년도 <small>현 중3</small>](year/2030/index.md){ .qr-pill }
 </div>
 
 <!-- featured -->
