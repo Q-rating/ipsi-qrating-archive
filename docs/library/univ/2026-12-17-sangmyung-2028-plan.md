@@ -7,14 +7,10 @@ summary: 상명대학교 서울캠퍼스의 2028학년도 대학입학전형 시
 
 # 2028학년도 상명대 입학전형 시행계획
 
-상명대학교 서울캠퍼스가 발표한 **2028학년도 대학입학전형 시행계획** 원문입니다.
-
 <div class="qr-download" markdown>
 [PDF 내려받기](sangmyung/2028-sangmyung-plan.pdf){ download="2028_상명대_시행계획.pdf" }
-<span>38쪽 · 0.4MB</span>
+<span class="qr-download__title">상명대학교 서울캠퍼스가 발표한 **2028학년도 대학입학전형 시행계획** 원문입니다.</span>
 </div>
-
-## 이 자료에서 볼 수 있는 것
 
 - 수시·정시 전형별 모집인원과 전형방법
 - 수능 최저학력기준과 정시 수능 반영방법

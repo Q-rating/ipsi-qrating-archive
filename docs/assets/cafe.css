@@ -185,7 +185,7 @@ body, .md-main { background:#fff; }
   .md-typeset table.cafe-board .cafe-board__subj { flex:1 0 100%; font-size:14px; }
   .md-typeset table.cafe-board .cafe-board__writer, .md-typeset table.cafe-board .cafe-board__date { margin-top:5px; font-size:12px; color:var(--cafe-sub); text-align:left; }
   .md-typeset table.cafe-board .cafe-board__writer::after { content:"·"; margin:0 5px; }
-  .md-typeset .cafe-minis { grid-template-columns:1fr; }
+  .md-typeset .cafe-minis { grid-template-columns:minmax(0,1fr); }
   .md-typeset table.cafe-board .cafe-board__subj { min-width:0; max-width:100%; overflow:hidden; }
 }
 @media print { .cafe-side, .cafe-banner, .cafe-related { display:none; } }
@@ -276,3 +276,8 @@ body, .md-main { background:#fff; }
 .md-typeset .qr-grades p.qr-years { display:grid; grid-template-columns:repeat(4,1fr); gap:.8rem; }
 .md-typeset .qr-years a[hidden] { display:none; }
 @media screen and (max-width:44.9375em) { .md-typeset .qr-grades p.qr-years { grid-template-columns:repeat(2,1fr); } }
+/* 내려받기 버튼 옆 글 소개(제목) 문장 — 쪽수·크기 표시는 쓰지 않음 (사용자 지시 2026-12-17) */
+.md-typeset .qr-download span.qr-download__title { font-size:15px; color:#333; line-height:1.5; }
+.md-typeset .qr-download a { white-space:nowrap; flex-shrink:0; }
+/* 휴대폰에서 화면이 옆으로 넓어지며 작게 보이던 문제 방지 (왼쪽 메뉴 띠의 좌우 꽉 채움 여백) */
+@media screen and (max-width:76.1875em) { body { overflow-x:clip; } }

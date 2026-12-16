@@ -7,14 +7,10 @@ summary: 광운대학교의 2028학년도 대학입학전형 시행계획 원문
 
 # 2028학년도 광운대 입학전형 시행계획
 
-광운대학교가 발표한 **2028학년도 대학입학전형 시행계획** 원문입니다.
-
 <div class="qr-download" markdown>
 [PDF 내려받기](kwangwoon/2028-kwangwoon-plan.pdf){ download="2028_광운대_시행계획.pdf" }
-<span>20쪽 · 0.5MB</span>
+<span class="qr-download__title">광운대학교가 발표한 **2028학년도 대학입학전형 시행계획** 원문입니다.</span>
 </div>
-
-## 이 자료에서 볼 수 있는 것
 
 - 수시·정시 전형별 모집인원과 전형방법
 - 수능 최저학력기준과 정시 수능 반영방법

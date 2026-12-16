@@ -11,6 +11,13 @@
 {% block extrahead %}
   <link rel="icon" type="image/svg+xml" href="{{ 'assets/favicon.svg' | url }}">
   <link rel="apple-touch-icon" href="{{ 'assets/apple-touch-icon.png' | url }}">
+  {# 홈 화면 앱(PWA) #}
+  <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
+  <meta name="theme-color" content="#c9506d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="입시Q레이팅">
+  <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("{{ 'sw.js' | url }}"));</script>
+  <script src="{{ 'assets/splash.js' | url }}"></script>
 {% endblock %}
 
 {# 상단 고정 띠: 모든 페이지 #}
