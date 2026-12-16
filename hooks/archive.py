@@ -30,6 +30,7 @@ import os
 import posixpath
 import re
 
+from mkdocs.structure.files import File
 from mkdocs.structure.nav import Section
 from mkdocs.utils import get_relative_url
 from mkdocs.utils.meta import get_data
@@ -37,6 +38,8 @@ from mkdocs.utils.meta import get_data
 POSTS_MARK = "<!-- posts -->"
 RECENT_MARK = "<!-- recent -->"
 FEATURED_MARK = "<!-- featured -->"
+YEARS_MARK = "<!-- years -->"
+GRADES = ["고3", "고2", "고1", "중3"]  # 학년도 버튼 4개: 현 고3 ~ 현 중3
 LATEST_RE = re.compile(r"<!-- latest:([\w\-/]+):(\d+) -->")
 
 log = logging.getLogger("mkdocs.hooks.archive")
@@ -104,9 +107,50 @@ def on_files(files, config):
     _posts.sort(key=lambda p: p["date"], reverse=True)
     for p in _posts:
         p["corner"] = _corner_of(p["folder"])
-    today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).date().isoformat()
-    config.extra["updated"] = today.replace("-", ".")
+    today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).date()
+    config.extra["updated"] = today.isoformat().replace("-", ".")
+    # 학년도 목록 페이지(year/2028/ 등)를 자동으로 만든다.
+    # 올해 학기 기준 현 고3 ~ 현 중3 + 다음 해 중3까지(3월 전 마지막 빌드에서도 새 학년도 페이지가 있도록),
+    # 그리고 글에 붙은 학년도 태그는 모두.
+    s = _school_year(today)
+    years = set(range(s + 1, s + 6))
+    for p in _posts:
+        for t in p["tags"]:
+            m = re.fullmatch(r"(\d{4})학년도", t)
+            if m:
+                years.add(int(m.group(1)))
+    for y in sorted(years):
+        src = f"year/{y}/index.md"
+        if files.get_file_from_path(src):
+            continue
+        body = (
+            f"---\ntitle: {y}학년도\nlisting:\n  tag: {y}학년도\n---\n\n# {y}학년도\n\n"
+            f"{y}학년도 입시에 해당하는 글을 메뉴와 상관없이 모았습니다.\n\n{POSTS_MARK}\n"
+        )
+        files.append(File.generated(config, src, content=body))
+        _index_meta[src] = {"title": f"{y}학년도", "listing": {"tag": f"{y}학년도"}}
     return files
+
+
+def _school_year(d) -> int:
+    """학교 학년은 3월에 바뀐다. 2026년 3월~2027년 2월은 2026 학기."""
+    return d.year if d.month >= 3 else d.year - 1
+
+
+def _years_buttons(page_url: str) -> str:
+    """홈 학년도 버튼. 빌드 날짜 기준으로 그려 두고, assets/years.js 가 방문 날짜 기준으로 다시 맞춘다."""
+    today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).date()
+    s = _school_year(today)
+    out = []
+    for y in range(s + 1, s + 6):  # 마지막 1개는 3월이 지나면 보이도록 숨겨 둔다
+        k = y - s - 1
+        label = GRADES[k] if k < len(GRADES) else ""
+        hidden = "" if label else " hidden"
+        rel = get_relative_url(f"year/{y}/", page_url)
+        out.append(
+            f'<a class="qr-pill" data-year="{y}" href="{rel}"{hidden}>{y}학년도 <small>현 {label}</small></a>'
+        )
+    return '<p class="qr-years">' + "".join(out) + "</p>"
 
 
 def _corner_of(folder: str) -> str:
@@ -378,6 +422,8 @@ def on_page_markdown(markdown, page, config, files):
             POSTS_MARK,
             _render(_posts_for(listing), page, files, config, "아직 올라온 자료가 없습니다."),
         )
+    if YEARS_MARK in markdown:
+        markdown = markdown.replace(YEARS_MARK, _years_buttons(page.url))
     if FEATURED_MARK in markdown:
         markdown = markdown.replace(FEATURED_MARK, _featured(src))
     markdown = LATEST_RE.sub(lambda m: _latest(m.group(1), int(m.group(2)), src), markdown)
@@ -391,7 +437,7 @@ def on_page_markdown(markdown, page, config, files):
     return markdown
 
 
-_ASSET_RE = re.compile(r'((?:href|src)="[^"]*assets/(?:extra|theme|cafe)\.css|(?:href|src)="[^"]*assets/tts\.js)"')
+_ASSET_RE = re.compile(r'((?:href|src)="[^"]*assets/(?:extra|theme|cafe)\.css|(?:href|src)="[^"]*assets/(?:tts|years)\.js)"')
 _asset_ver: dict[str, str] = {}
 
 
@@ -399,7 +445,7 @@ def _ver(config) -> str:
     """CSS·JS 내용으로 만든 짧은 버전값. 파일이 바뀌면 주소가 바뀌어 브라우저가 옛 파일을 쓰지 않는다."""
     if "v" not in _asset_ver:
         h = hashlib.md5()
-        for name in ("extra.css", "theme.css", "cafe.css", "tts.js"):
+        for name in ("extra.css", "theme.css", "cafe.css", "tts.js", "years.js"):
             path = os.path.join(config["docs_dir"], "assets", name)
             if os.path.exists(path):
                 with open(path, "rb") as fh:

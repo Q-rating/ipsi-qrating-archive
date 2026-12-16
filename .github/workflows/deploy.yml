@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # 해마다 2월 20일에 한 번 다시 만든다: 3월에 새로 보일 학년도 목록 페이지가 글이 없어도 미리 생기게
+  schedule:
+    - cron: "0 0 20 2 *"
 
 permissions:
   contents: read

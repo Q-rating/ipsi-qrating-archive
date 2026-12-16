@@ -12,9 +12,8 @@ hide:
 <p class="cafe-notice__row"><span class="cafe-label">공지</span> <a href="about/copyright/">자료 이용과 저작권 안내</a></p>
 </div>
 
-<div class="qr-grades" markdown>
-<span class="qr-grades__label">학년도별로 바로 보기</span>
-[2027학년도 <small>현 고3</small>](year/2027/index.md){ .qr-pill } [2028학년도 <small>현 고2</small>](year/2028/index.md){ .qr-pill } [2029학년도 <small>현 고1</small>](year/2029/index.md){ .qr-pill } [2030학년도 <small>현 중3</small>](year/2030/index.md){ .qr-pill }
+<div class="qr-grades">
+<!-- years -->
 </div>
 
 <!-- featured -->
