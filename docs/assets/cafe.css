@@ -217,3 +217,8 @@ body, .md-main { background:#fff; }
 /* 홈 미니 목록 3칸 */
 @media screen and (min-width:60em) { .md-typeset .cafe-minis--3 { grid-template-columns:repeat(3, minmax(0,1fr)); gap:24px; } }
 @media screen and (max-width:59.9375em) { .cafe-menu__single { display:contents; } }
+/* 메뉴 이름 옆 원래 뜻 */
+.cafe-hint { margin-left:5px; font-size:11px; font-weight:400; color:#a0a0a0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.cafe-menu li .cafe-hint { flex:0 1 auto; }
+.cafe-menu li.is-on .cafe-hint { color:#a0a0a0; font-weight:400; }
+@media screen and (max-width:59.9375em) { .cafe-hint { display:none; } }

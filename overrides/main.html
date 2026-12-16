@@ -44,6 +44,7 @@
   {% set cafe = config.extra.cafe or {} %}
   {% set counts = cafe.counts or {} %}
   {% set news = cafe.new or {} %}
+  {% set hint = config.extra.menu_hint or {} %}
   {% set here_board = "" %}
   {% if page and page.file %}
     {% set src = page.file.src_uri %}
@@ -72,7 +73,7 @@
       <ul class="cafe-menu__top">
         <li class="{% if page and page.is_homepage %}is-on{% endif %}"><a href="{{ nav.homepage.url | url }}">카페 홈</a></li>
         <li class="{% if page and page.file and page.file.src_uri == 'all.md' %}is-on{% endif %}">
-          <a href="{{ base_url }}/all/">모든 별 보기</a>
+          <a href="{{ base_url }}/all/">모든 별 보기</a>{% if hint["모든 별 보기"] %}<small class="cafe-hint">{{ hint["모든 별 보기"] }}</small>{% endif %}
           {% if cafe.any_new %}<span class="cafe-new">N</span>{% endif %}
           <em>{{ cafe.total or 0 }}</em>
         </li>
@@ -82,20 +83,20 @@
           {% set isrc = item.file.src_uri %}
           <ul class="cafe-menu__single">
             <li class="{% if isrc == here_board %}is-on{% endif %}">
-              <a href="{{ item.url | url }}">{{ item.title }}</a>
+              <a href="{{ item.url | url }}">{{ item.title }}</a>{% if hint[item.title] %}<small class="cafe-hint">{{ hint[item.title] }}</small>{% endif %}
               {% if news[isrc] %}<span class="cafe-new">N</span>{% endif %}
               <em>{{ counts[isrc] or 0 }}</em>
             </li>
           </ul>
         {% elif item.children %}
           <div class="cafe-menu__group">
-            <p class="cafe-menu__title">{{ item.title }}</p>
+            <p class="cafe-menu__title">{{ item.title }}{% if hint[item.title] %}<small class="cafe-hint">{{ hint[item.title] }}</small>{% endif %}</p>
             <ul>
               {% for c in item.children %}
                 {% if c.file %}
                   {% set csrc = c.file.src_uri %}
                   <li class="{% if csrc == here_board %}is-on{% endif %}">
-                    <a href="{{ c.url | url }}">{{ c.title }}</a>
+                    <a href="{{ c.url | url }}">{{ c.title }}</a>{% if hint[c.title] %}<small class="cafe-hint">{{ hint[c.title] }}</small>{% endif %}
                     {% if news[csrc] %}<span class="cafe-new">N</span>{% endif %}
                     <em>{{ counts[csrc] or 0 }}</em>
                   </li>
