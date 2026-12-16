@@ -13,7 +13,7 @@
    목록에도 [코너명]을 붙인다 (원장 칼럼 연재 코너용).
 8. 상단 띠에 보여줄 최종 업데이트 날짜(config.extra.updated)를 정한다.
 9. 카페형 화면용 값: 게시판별 글 수·새 글 표시(config.extra.cafe), 게시판 목록 표,
-   글 위의 게시판 이름·작성자 줄, 글 아래 '이 게시판의 다른 글' 표.
+   글 위의 게시판 이름·작성자 줄, 글 위·아래 '이 게시판 최근 글' 5편 표와 목록 버튼.
    `listing: {all: true}` 인 페이지(모든 별 보기)는 모든 글을 보여준다.
 
 글(post)은 docs 아래의 .md 중 index.md, about/, tags.md, all.md 를 뺀 모든 파일이다.
@@ -44,6 +44,7 @@ _posts: list[dict] = []
 _index_meta: dict[str, dict] = {}
 _boards: dict[str, dict] = {}  # 하위 메뉴 index.md -> {section, title}
 NEW_DAYS = 7  # 이 기간 안에 올라온 글에 N 표시
+RELATED_COUNT = 5  # 글 위·아래 게시판 목록에 보일 최근 글 수
 
 
 def _is_post(src: str) -> bool:
@@ -297,22 +298,23 @@ def _article(markdown: str, page, files, config) -> str:
             break
     else:
         lines.insert(0, meta)
-    markdown = crumb + "\n".join(lines)
+    body = "\n".join(lines)
+    related = ""
     if board:
         listing = _listing(_index_meta.get(board) or {}) or {"folder": posixpath.dirname(board)}
-        others = _posts_for(listing)
-        if me in others:
-            k = others.index(me)
-            lo = max(0, min(k - 2, len(others) - 5))
-            others = others[lo:lo + 5]
-        else:
-            others = others[:5]
-        markdown += (
-            f'\n\n<div class="cafe-related"><p class="cafe-related__title">'
-            f'<strong>{html.escape(str(board_title))}</strong> 게시판 글</p>'
-            + _render(others, page, files, config, "", current=src)
-            + f'<p class="cafe-related__more"><a class="cafe-btn" href="{_href(board, page, files)}">목록</a></p></div>\n'
+        recent = _posts_for(listing)[:RELATED_COUNT]  # 같은 게시판 최근 글
+        board_href = _href(board, page, files)
+        related = (
+            f'<div class="cafe-related"><div class="cafe-related__bar"><p class="cafe-related__title">'
+            f'<strong>{html.escape(str(board_title))}</strong> 게시판 최근 글</p>'
+            f'<a class="cafe-btn cafe-related__list" href="{board_href}">목록</a></div>'
+            + _render(recent, page, files, config, "", current=src)
+            + "</div>"
         )
+    # 글 위: 게시판 목록 → 게시판 경로 → 제목·작성자 / 글 아래: 같은 목록
+    top = f"\n{related}\n\n" if related else ""
+    bottom = f'\n\n<div class="cafe-related--bottom">{related}</div>\n' if related else ""
+    markdown = top + crumb + body + bottom
     return markdown
 
 
