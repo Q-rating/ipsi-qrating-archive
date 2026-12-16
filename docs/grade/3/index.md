@@ -1,7 +1,7 @@
 ---
 title: 고3
 listing:
-  tag: 고3
+  tag: [고3, 공통]
 ---
 
 # 고3
