@@ -187,7 +187,8 @@ def _visible(src: str) -> bool:
     listing = _listing(meta or {})
     if listing is None:
         return True
-    need = int((meta or {}).get("min_posts", 1))
+    # 글이 없는 게시판도 메뉴에 보인다(사용자 지침 2026-12-16). 숨기려면 index.md 에 min_posts: 1
+    need = int((meta or {}).get("min_posts", 0))
     return len(_posts_for(listing)) >= need
 
 
