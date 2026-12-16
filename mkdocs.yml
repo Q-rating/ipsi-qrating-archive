@@ -28,7 +28,7 @@ extra:
   kakao_url: ""                          # 카카오톡 채널 주소 (없으면 비워 둠)
   band_url: "https://www.band.us/band/96022700/post"   # 네이버 밴드
   blog_url: ""                           # 네이버 블로그 주소
-  recent_count: 8                        # 홈 '새 자료'에 보일 글 수
+  recent_count: 7                        # 홈 '새로 뜬 별'에 보일 글 수(최대 7개, 사용자 지시)
   cafe_title: "너희의 별을 찾아라!!!"           # 배너 큰 제목
   cafe_slogan: "대학의 시선을 담아"       # 배너 로고 옆 문구
   # 왼쪽 메뉴 이름 옆에 작게 붙는 원래 뜻
