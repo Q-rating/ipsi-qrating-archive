@@ -63,7 +63,7 @@ extra:
   recent_count: 8                              # 홈 '새 자료' 글 수
 ```
 
-원장 소개와 컨설팅 프로그램 내용은 `docs/about/director.md`, `docs/about/program.md`에서 고칩니다.
+컨설팅 프로그램 내용은 `docs/about/program.md`에서 고칩니다.
 
 ## 5. 기술 메모
 
