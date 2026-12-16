@@ -24,9 +24,8 @@ body, .md-main { background:#fff; }
     radial-gradient(circle at 96% 95%, rgba(255,255,255,.10) 0 50px, transparent 51px),
     linear-gradient(120deg, #22594e 0%, #2f7d6d 55%, #4a9a89 100%); }
 .cafe-banner__text { display:flex; flex-direction:column; gap:6px; }
-.cafe-banner__logo { flex:0 0 auto; display:flex; align-items:center; justify-content:center; width:118px; height:118px;
-  background:#fff; border-radius:14px; box-shadow:0 4px 14px rgba(0,0,0,.12); }
-.cafe-banner__logo img { width:84px; height:auto; display:block; }
+.cafe-banner__logo { flex:0 0 auto; display:flex; align-items:center; padding-right:28px; border-right:1px solid rgba(255,255,255,.35); }
+.cafe-banner__logo img { width:96px; height:auto; display:block; }
 /* 헤더 로고 */
 .md-header__button.md-logo { padding:.2rem .4rem; }
 .md-header__button.md-logo img { height:34px; width:auto; }
@@ -165,8 +164,8 @@ body, .md-main { background:#fff; }
   .cafe-banner__title { font-size:22px; }
   .cafe-banner__lead { display:none; }
   .cafe-banner__inner { gap:14px; }
-  .cafe-banner__logo { width:72px; height:72px; border-radius:10px; }
-  .cafe-banner__logo img { width:52px; }
+  .cafe-banner__logo { padding-right:14px; }
+  .cafe-banner__logo img { width:56px; }
   .cafe-side { width:auto; flex:none; margin:0 -.8rem 14px; position:sticky; top:2.4rem; z-index:3; background:#fff; }
   .cafe-info { display:none; }
   .cafe-menu { display:flex; overflow-x:auto; white-space:nowrap; border-bottom:1px solid var(--cafe-line);
