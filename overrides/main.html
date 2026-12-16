@@ -18,9 +18,9 @@
   <div class="qr-topbar">
     <span class="qr-topbar__date">최종 업데이트 {{ config.extra.updated }}</span>
     <a class="qr-announce" href="{{ config.extra.consult_url }}" target="_blank" rel="noopener">
-      우리 아이 입시, 혼자 고민하지 마세요 · <strong>1:1 상담 신청</strong> →
+      <strong>1:1 상담 신청</strong> →
     </a>
-    <a class="qr-topbar__about" href="{{ base_url }}/about/director/">자료실 소개</a>
+    <span class="qr-topbar__date" aria-hidden="true" style="visibility:hidden">최종 업데이트 {{ config.extra.updated }}</span>
   </div>
 {% endblock %}
 
