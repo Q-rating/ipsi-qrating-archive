@@ -7,6 +7,8 @@ theme:
   name: material
   language: ko
   custom_dir: overrides
+  logo: assets/logo.svg
+  favicon: assets/favicon.png
   features:
     - navigation.top
     - search.suggest

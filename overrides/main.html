@@ -8,6 +8,11 @@
   모바일에서는 카페 정보가 접히고 게시판 메뉴가 가로로 밀어 보는 줄이 됩니다.
 #}
 
+{% block extrahead %}
+  <link rel="icon" type="image/svg+xml" href="{{ 'assets/favicon.svg' | url }}">
+  <link rel="apple-touch-icon" href="{{ 'assets/apple-touch-icon.png' | url }}">
+{% endblock %}
+
 {# 상단 고정 띠: 모든 페이지 #}
 {% block announce %}
   <div class="qr-topbar">
@@ -23,9 +28,12 @@
 {% block hero %}
   <div class="cafe-banner">
     <a class="cafe-banner__inner" href="{{ nav.homepage.url | url }}">
+      <span class="cafe-banner__logo"><img src="{{ 'assets/logo-white.svg' | url }}" alt="Q Rating 로고"></span>
+      <span class="cafe-banner__text">
       <span class="cafe-banner__eyebrow">{{ config.extra.cafe_region }} · 입시 컨설팅 자료실</span>
       <span class="cafe-banner__title">{{ config.site_name }}</span>
       <span class="cafe-banner__lead">학년별 로드맵 · 전형 가이드 · 입시 일정 · 원장 칼럼</span>
+      </span>
     </a>
   </div>
 {% endblock %}
