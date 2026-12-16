@@ -43,7 +43,7 @@ body, .md-main { background:#fff; }
 .cafe-info p { margin:0; }
 .cafe-info__tab { margin:0 -14px 12px !important; padding:10px 14px; border-bottom:1px solid var(--cafe-line);
   font-weight:700; color:var(--cafe-green-text); }
-.cafe-info__manager { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.cafe-info__manager { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
 .cafe-info__since { color:var(--cafe-sub); font-size:12px; }
 .cafe-info__stat { list-style:none; margin:0 0 12px; padding:10px 0 0; border-top:1px solid var(--cafe-line-soft); }
 .cafe-info__stat li { display:flex; justify-content:space-between; margin:3px 0; }
