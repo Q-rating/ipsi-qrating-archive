@@ -199,13 +199,13 @@ body, .md-main { background:#fff; }
 .qr-header__name { color:#1a1a12 !important; font-weight:700; font-size:.85rem; position:relative; left:-23px; top:5px; }
 /* 배너 로고 옆 문구 (Q 마크 오른쪽) */
 .cafe-banner__mark { position:relative; display:block; }
-.cafe-banner__logo:has(.cafe-banner__slogan) { padding-right:86px; }
-.cafe-banner__slogan { position:absolute; left:52%; top:30%; white-space:nowrap;
+.cafe-banner__logo:has(.cafe-banner__slogan) { padding-right:104px; }
+.cafe-banner__slogan { position:absolute; left:calc(52% + 9px); top:30%; white-space:nowrap;
   font-size:13px; font-weight:700; color:#b03e5b; letter-spacing:-.02em; line-height:1; }
 @media screen and (max-width:59.9375em) {
-  .cafe-banner__logo:has(.cafe-banner__slogan) { padding-right:44px; }
+  .cafe-banner__logo:has(.cafe-banner__slogan) { padding-right:62px; }
   .cafe-banner__title { font-size:19px !important; }
-  .cafe-banner__slogan { font-size:10px; top:28%; }
+  .cafe-banner__slogan { font-size:10px; top:28%; left:calc(52% + 5px); }
 }
 @media screen and (max-width:76.2344em) { .md-header__button.md-logo { display:inline-block; } }
 /* 상단 띠: 업데이트 날짜만 */
