@@ -18,6 +18,8 @@
   <meta name="apple-mobile-web-app-title" content="입시Q레이팅">
   <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("{{ 'sw.js' | url }}"));</script>
   <script src="{{ 'assets/splash.js' | url }}"></script>
+  {# 방문 통계(GoatCounter): 쿠키 없이 페이지 조회 수만 셉니다. 숫자는 관리자 화면(lkdysm.goatcounter.com)에서만 봅니다. #}
+  <script data-goatcounter="https://lkdysm.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 {% endblock %}
 
 {# 상단 고정 띠: 모든 페이지 #}
